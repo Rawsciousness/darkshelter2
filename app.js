@@ -193,6 +193,7 @@ function emailFile(id){const r=bookings().find(a=>a.id===id);if(!r)return;const 
 function cancelBooking(id){const r=bookings().find(a=>a.id===id);if(!r||r.status==='cancelled')return;openModal(`<h2 id="modal-title">${C().cancelQuestion}</h2><p>${h(recordTitle(r))}<br><span class="meta">${h(id)}</span></p><div class="actions space-top"><button class="btn" data-confirm-cancel="${h(id)}">${C().confirmCancel}</button><button class="btn outline" data-close>${C().cancelAction}</button></div>`);}
 function toast(text){const el=$('#toast');el.textContent=text;el.classList.add('show');clearTimeout(state.toastTimer);state.toastTimer=setTimeout(()=>el.classList.remove('show'),3500);}
 document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
+ if(b.getAttribute('href')==='#offers'&&$('#offers')&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();history.pushState(null,'','#offers');$('#offers').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return;}
  if(PATH&&b.classList.contains('skip')){e.preventDefault();$('#main-content').focus();return;}
  if(b.id==='menu-toggle'){setMenu(b.getAttribute('aria-expanded')!=='true');return;}
  if(b.hasAttribute('data-language')){readDrafts();state.lang=state.lang==='en'?'el':'en';try{store.set('darkshelter.language',state.lang);}catch{}if(PATH){location.assign(new URL((state.lang==='el'?'el/journal/':'journal/')+(PATH.slug?PATH.slug+'/':''),document.baseURI).href);return;}frame();route();return;}
