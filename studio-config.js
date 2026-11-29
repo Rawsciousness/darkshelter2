@@ -33,5 +33,7 @@ window.STUDIO = {
       description:{el:'Φωτεινός φακός για πορτρέτα και χαμηλό φως.',en:'A bright lens for portraits and low light.'}},
     {id:'medium',format:'120',image:'cameras',position:'53% 16%',name:{el:'Μεσαίο φορμά · 6×6',en:'Medium format · 6×6'},lens:{mm:'80mm f/3.5',type:'standard'},day:35,weekend:65,deposit:250,available:true,
       description:{el:'Το κάδρο φαίνεται από ψηλά. Δώδεκα τετράγωνες εικόνες ανά ρολό και χρόνος για κάθε λήψη.',en:'Look down into the finder. Twelve square frames per roll and a little more time for each one.'}}
+    ,{id:'holga',format:'toy',film:'120',image:'cameras',position:'50% 50%',name:{el:'Holga 120N',en:'Holga 120N'},lens:{mm:'60mm f/8',type:'standard'},day:10,weekend:18,deposit:0,available:true,
+      description:{el:'Πλαστικός φακός, διαρροές φωτός και ονειρικό βινιετάρισμα. Τετράγωνα καρέ σε φιλμ 120, και κάθε ρολό μια μικρή έκπληξη.',en:'A plastic lens, light leaks and dreamy vignettes. Square frames on 120 film, and every roll a small surprise.'}}
   ]
 };
