@@ -111,3 +111,4 @@ td{overflow-wrap:anywhere}
 @media(max-width:1000px){.hero h1.home-title{font-size:clamp(34px,5.3vw,52px)}}
 @media(max-width:760px){.hero h1.home-title{font-size:33px;max-width:16ch}}
 @media(max-width:380px){.hero h1.home-title{font-size:30px}}
+.film-option{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);max-width:46ch}.film-option h2{font-size:clamp(24px,2.4vw,32px);margin:0 0 10px}.film-option .actions{margin-top:18px}.film-link{margin-top:12px;font-size:14px}.film-pick{margin-top:14px}.film-detail{margin-top:10px;font-size:14px;line-height:1.6}
