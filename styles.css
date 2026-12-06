@@ -114,3 +114,4 @@ td{overflow-wrap:anywhere}
 .film-option{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);max-width:46ch}.film-option h2{font-size:clamp(24px,2.4vw,32px);margin:0 0 10px}.film-option .actions{margin-top:18px}.film-link{margin-top:12px;font-size:14px}.film-pick{margin-top:14px}.film-detail{margin-top:10px;font-size:14px;line-height:1.6}
 .shelf-cards h3{font-size:clamp(22px,2vw,28px);margin-bottom:6px}.shelf-cards p{margin:0}
 .rent-terms{margin:18px 0 0;padding-left:1.2em;line-height:1.6}.rent-terms li{margin-bottom:10px}
+.cam-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:18px}.cam-card{border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:10px}.cam-card h3{margin:0;font-size:clamp(22px,2vw,28px)}.cam-card p{margin:0}.cam-card .cam-price{margin-top:auto;padding-top:8px}.cam-card .btn{align-self:flex-start;margin-top:6px}
