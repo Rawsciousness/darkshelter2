@@ -32,6 +32,8 @@ window.STUDIO = {
       description:{el:'Κλασική μεταλλική Minolta με φωτόμετρο βελόνας. Πλήρως χειροκίνητη και εύκολη για να μάθεις.',en:'A classic all-metal Minolta with a match-needle light meter. Fully manual, and easy to learn on.'}},
     {id:'xd7',format:'35mm',image:'cameras',position:'40% 55%',name:{el:'Minolta XD7',en:'Minolta XD7'},lens:{mm:'MD Rokkor 50mm f/1.7',type:'standard'},day:17,deposit:0,available:true,
       description:{el:'Μια εκλεπτυσμένη Minolta με προτεραιότητα διαφράγματος και ταχύτητας, ή πλήρως χειροκίνητη όταν το θέλεις.',en:'A refined Minolta with aperture and shutter priority, or full manual when you want it.'}},
+    {id:'ae1p',format:'35mm',image:'cameras',position:'60% 45%',name:{el:'Canon AE-1 Program',en:'Canon AE-1 Program'},lens:{mm:'FD 50mm f/1.8',type:'standard'},day:17,deposit:0,available:true,
+      description:{el:'Μια από τις πιο αγαπημένες SLR φιλμ. Αυτόματη έκθεση με το πρόγραμμα ή πλήρως χειροκίνητη, εύκολη από την πρώτη φορά.',en:'One of the best-loved film SLRs. Program mode sets the exposure for you, or go fully manual. Easy from the first roll.'}},
     {id:'yashica-lm',format:'120',image:'cameras',position:'53% 16%',name:{el:'Yashica LM',en:'Yashica LM'},lens:{mm:'80mm f/3.5',type:'standard'},day:17,deposit:0,available:true,
       description:{el:'Δίδυμη ρεφλέξ μηχανή με σταθερό φακό 80mm. Κοιτάς από ψηλά και παίρνεις δώδεκα τετράγωνα καρέ ανά ρολό.',en:'A twin-lens reflex with a fixed 80mm lens. Look down into the finder for twelve square frames per roll.'}},
     {id:'mat124g',format:'120',image:'cameras',position:'53% 16%',name:{el:'Yashica Mat-124G',en:'Yashica Mat-124G'},lens:{mm:'80mm f/3.5',type:'standard'},day:25,deposit:0,available:true,
