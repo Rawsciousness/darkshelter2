@@ -24,6 +24,7 @@ window.STUDIO = {
     {id:'club-20270123',type:'club',date:'2027-01-23',start:'09:00',end:'15:00',capacity:2}
   ],
   studioCamera:{id:'hasselblad-553elx',name:'Hasselblad 553 ELX',image:'cameras',position:'50% 50%'},
+  rentDiscount:0.15,
   cameras:[
     {id:'zenit11',format:'35mm',image:'cameras',position:'20% 62%',name:{el:'Zenit 11',en:'Zenit 11'},day:10,deposit:0,available:true,
       description:{el:'Ανθεκτική σοβιετική SLR με ενσωματωμένο φωτόμετρο. Απλή, βαριά και δύσκολο να χαλάσει.',en:'A sturdy Soviet SLR with a built-in light meter. Simple, heavy and hard to break.'}},
@@ -35,7 +36,7 @@ window.STUDIO = {
       description:{el:'Δίδυμη ρεφλέξ μηχανή με σταθερό φακό 80mm. Κοιτάς από ψηλά και παίρνεις δώδεκα τετράγωνα καρέ ανά ρολό.',en:'A twin-lens reflex with a fixed 80mm lens. Look down into the finder for twelve square frames per roll.'}},
     {id:'mat124g',format:'120',image:'cameras',position:'53% 16%',name:{el:'Yashica Mat-124G',en:'Yashica Mat-124G'},lens:{mm:'80mm f/3.5',type:'standard'},day:25,deposit:0,available:true,
       description:{el:'Δίδυμη ρεφλέξ με σταθερό φακό 80mm και ενσωματωμένο φωτόμετρο. Δώδεκα τετράγωνα καρέ ανά ρολό.',en:'A twin-lens reflex with a fixed 80mm lens and a built-in light meter. Twelve square frames per roll.'}},
-    {id:'holga',format:'toy',film:'120',image:'cameras',position:'50% 50%',name:{el:'Holga 120N',en:'Holga 120N'},lens:{mm:'60mm f/8',type:'standard'},day:10,weekend:18,deposit:0,available:true,
+    {id:'holga',format:'toy',film:'120',image:'cameras',position:'50% 50%',name:{el:'Holga 120N',en:'Holga 120N'},lens:{mm:'60mm f/8',type:'standard'},day:10,deposit:0,available:true,
       description:{el:'Πλαστικός φακός, διαρροές φωτός και ονειρικό βινιετάρισμα. Τετράγωνα καρέ σε φιλμ 120, και κάθε ρολό μια μικρή έκπληξη.',en:'A plastic lens, light leaks and dreamy vignettes. Square frames on 120 film, and every roll a small surprise.'}}
   ]
 };
