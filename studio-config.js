@@ -8,21 +8,24 @@ window.STUDIO = {
   location: {el:'Μουτουλλάς · Μαραθάσα · Κύπρος',en:'Moutoullas · Marathasa · Cyprus'},
   meetingPlace: {el:'Καλοπαναγιώτης · Μαραθάσα · Κύπρος',en:'Kalopanayiotis · Marathasa · Cyprus'},
   email: 'hello@darkshelter.example',
-  visitHours: {el:'Πέμπτη–Κυριακή · 10:00–18:00, με ραντεβού',en:'Thursday–Sunday · 10:00–18:00, by appointment'},
+  visitHours: {el:'Τρίτη–Κυριακή · με ραντεβού',en:'Tuesday–Sunday · by appointment'},
   mapUrl:'https://www.google.com/maps/search/?api=1&query=Moutoullas%2C%20Cyprus',
   timezone:'Europe/Nicosia',
   defaultLanguage:'en',
   prices:{club:220,clubPrivate:380,
-    /* Private 4-hour darkroom session, total per booking, keyed 'adults-children' (children aged 12+). */
-    darkroomSessions:{'1-0':140,'2-0':190,'2-1':215,'2-2':240}},
-  sessions:[
-    {id:'dr-20261205',type:'darkroom',date:'2026-12-05',start:'10:00',end:'14:00',capacity:4},
-    {id:'club-20261212',type:'club',date:'2026-12-12',start:'09:00',end:'15:00',capacity:2},
-    {id:'dr-20261219',type:'darkroom',date:'2026-12-19',start:'10:00',end:'14:00',capacity:4},
-    {id:'club-20270109',type:'club',date:'2027-01-09',start:'09:00',end:'15:00',capacity:2},
-    {id:'dr-20270116',type:'darkroom',date:'2027-01-16',start:'10:00',end:'14:00',capacity:4},
-    {id:'club-20270123',type:'club',date:'2027-01-23',start:'09:00',end:'15:00',capacity:2}
+    /* Darkroom, 4 hours. Weekend: one booking takes the whole session (private 1 adult, semi-private 2 adults);
+       each child aged 12+ adds a fixed amount. Friday: shared, price per person, adults only. */
+    darkroom:{one:170,two:240,child:20,shared:120}},
+  /* Weekly timetable (0=Sunday … 6=Saturday). Monday closed; Tuesday & Thursday darkroom rental (by enquiry).
+     Dates are generated automatically weeksAhead into the future; list any closed dates in closed. */
+  timetable:[
+    {day:3,type:'club',start:'09:00',end:'15:00',capacity:2},
+    {day:5,type:'darkroom',shared:true,start:'14:00',end:'18:00',capacity:2,minimum:2,decideDaysBefore:2},
+    {day:6,type:'darkroom',start:'14:00',end:'18:00',capacity:4},
+    {day:0,type:'darkroom',start:'14:00',end:'18:00',capacity:4}
   ],
+  weeksAhead:12,
+  closed:[],
   studioCamera:{id:'hasselblad-553elx',name:'Hasselblad 553 ELX',image:'cameras',position:'50% 50%'},
   rentDiscount:0.15,
   cameras:[
@@ -42,3 +45,8 @@ window.STUDIO = {
       description:{el:'Πλαστικός φακός, διαρροές φωτός και ονειρικό βινιετάρισμα. Τετράγωνα καρέ σε φιλμ 120, και κάθε ρολό μια μικρή έκπληξη.',en:'A plastic lens, light leaks and dreamy vignettes. Square frames on 120 film, and every roll a small surprise.'}}
   ]
 };
+/* Build the session list from the timetable. */
+(function(S){const pad=n=>String(n).padStart(2,'0'),now=new Date(),start=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())),out=[];
+  for(let i=0;i<S.weeksAhead*7;i++){const d=new Date(start.getTime()+i*864e5),iso=`${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`;if(S.closed.includes(iso))continue;
+    for(const t of S.timetable)if(t.day===d.getUTCDay()){const {day,...rest}=t;out.push({id:(t.type==='club'?'club':t.shared?'sh':'dr')+'-'+iso.replace(/-/g,''),date:iso,...rest});}}
+  S.sessions=out;})(window.STUDIO);
