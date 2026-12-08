@@ -15,7 +15,9 @@ window.STUDIO = {
   prices:{club:220,clubPrivate:380,
     /* Darkroom, 4 hours. Weekend: one booking takes the whole session (private 1 adult, semi-private 2 adults);
        each child aged 12+ adds a fixed amount. Friday: shared, price per person, adults only. */
-    darkroom:{one:170,two:240,child:20,shared:120}},
+    darkroom:{one:170,two:240,child:20,shared:120},
+    /* From film to print: camera the day before, 1 roll of b&w film and developing, per person */
+    filmPackage:{adult:30,child:20}},
   /* Weekly timetable (0=Sunday … 6=Saturday). Monday closed; Tuesday & Thursday darkroom rental (by enquiry).
      Dates are generated automatically weeksAhead into the future; list any closed dates in closed. */
   timetable:[
