@@ -5,7 +5,7 @@ window.STUDIO = {
   apiUrl: '',
   name: 'DARKSHELTER',
   host: 'DARKSHELTER',
-  location: {el:'Μουτουλλάς · Μαραθάσα · Κύπρος',en:'Moutoullas · Marathasa · Cyprus'},
+  location: {el:'Armarolla, Ανεφάνης 1, Καλοπαναγιώτης · Κύπρος',en:'Armarolla, Anefanis 1, Kalopanayiotis · Cyprus'},
   meetingPlace: {el:'Καλοπαναγιώτης · Μαραθάσα · Κύπρος',en:'Kalopanayiotis · Marathasa · Cyprus'},
   email: 'hello@darkshelter.example',
   visitHours: {el:'Τρίτη–Κυριακή · με ραντεβού',en:'Tuesday–Sunday · by appointment'},
