@@ -9,7 +9,7 @@ window.STUDIO = {
   meetingPlace: {el:'Καλοπαναγιώτης · Μαραθάσα · Κύπρος',en:'Kalopanayiotis · Marathasa · Cyprus'},
   email: 'hello@darkshelter.example',
   visitHours: {el:'Τρίτη–Κυριακή · με ραντεβού',en:'Tuesday–Sunday · by appointment'},
-  mapUrl:'https://www.google.com/maps/search/?api=1&query=Moutoullas%2C%20Cyprus',
+  mapUrl:'https://www.google.com/maps/search/?api=1&query=Armarolla%2C%20Anefanis%201%2C%20Kalopanayiotis%2C%20Cyprus',
   timezone:'Europe/Nicosia',
   defaultLanguage:'en',
   prices:{club:220,clubPrivate:380,
