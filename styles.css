@@ -115,3 +115,8 @@ td{overflow-wrap:anywhere}
 .shelf-cards h3{font-size:clamp(22px,2vw,28px);margin-bottom:6px}.shelf-cards p{margin:0}
 .rent-terms{margin:18px 0 0;padding-left:1.2em;line-height:1.6}.rent-terms li{margin-bottom:10px}
 .cam-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:18px}.cam-card{border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:10px}.cam-card h3{margin:0;font-size:clamp(22px,2vw,28px)}.cam-card p{margin:0}.cam-card .cam-price{margin-top:auto;padding-top:8px}.cam-card .btn{align-self:flex-start;margin-top:6px}
+/* Larger header logo */
+#header .brand-lockup{gap:10px}#header .brand-lockup svg{width:31px;height:37px}#header .brand-lockup .brand-word{font-size:28px}
+@media(max-width:1180px){#header .brand-lockup{gap:8px}#header .brand-lockup svg{width:28px;height:34px}#header .brand-lockup .brand-word{font-size:26px}}
+@media(max-width:760px){#header .brand-lockup svg{width:24px;height:29px}#header .brand-lockup .brand-word{font-size:24px}}
+@media(max-width:380px){#header .brand-lockup{gap:6px}#header .brand-lockup svg{width:21px;height:26px}#header .brand-lockup .brand-word{font-size:21px}}
