@@ -18,14 +18,23 @@ window.STUDIO = {
        each child aged 12+ adds a fixed amount. Friday: shared, price per person, adults only. */
     darkroom:{one:170,two:240,child:20,shared:120},
     /* From film to print: camera the day before, 1 roll of b&w film and developing, per person */
-    filmPackage:{adult:30,child:20}},
+    filmPackage:{adult:30,child:20},
+    /* Darkroom rental: price per booking (up to 2 people) */
+    hire:{four:55,eight:90}},
   /* Weekly timetable (0=Sunday … 6=Saturday). Monday closed; Tuesday & Thursday darkroom rental (by enquiry).
      Dates are generated automatically weeksAhead into the future; list any closed dates in closed. */
   timetable:[
     {day:3,type:'club',start:'09:00',end:'15:00',capacity:2},
     {day:5,type:'darkroom',shared:true,start:'14:00',end:'18:00',capacity:2,minimum:2,decideDaysBefore:2},
     {day:6,type:'darkroom',start:'14:00',end:'18:00',capacity:4},
-    {day:0,type:'darkroom',start:'14:00',end:'18:00',capacity:4}
+    {day:0,type:'darkroom',start:'14:00',end:'18:00',capacity:4},
+    /* Darkroom rental (independent access). returningOnly: no first sessions that day. */
+    {day:2,type:'hire',start:'09:00',end:'17:00',hours:8,capacity:2},
+    {day:3,type:'hire',start:'09:00',end:'17:00',hours:8,capacity:2,returningOnly:true},
+    {day:4,type:'hire',start:'14:00',end:'18:00',hours:4,capacity:2},
+    {day:5,type:'hire',start:'09:00',end:'13:00',hours:4,capacity:2},
+    {day:6,type:'hire',start:'09:00',end:'13:00',hours:4,capacity:2},
+    {day:0,type:'hire',start:'09:00',end:'13:00',hours:4,capacity:2}
   ],
   weeksAhead:12,
   closed:[],
@@ -51,5 +60,5 @@ window.STUDIO = {
 /* Build the session list from the timetable. */
 (function(S){const pad=n=>String(n).padStart(2,'0'),now=new Date(),start=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())),out=[];
   for(let i=0;i<S.weeksAhead*7;i++){const d=new Date(start.getTime()+i*864e5),iso=`${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`;if(S.closed.includes(iso))continue;
-    for(const t of S.timetable)if(t.day===d.getUTCDay()){const {day,...rest}=t;out.push({id:(t.type==='club'?'club':t.shared?'sh':'dr')+'-'+iso.replace(/-/g,''),date:iso,...rest});}}
+    for(const t of S.timetable)if(t.day===d.getUTCDay()){const {day,...rest}=t;out.push({id:(t.type==='club'?'club':t.type==='hire'?'hire':t.shared?'sh':'dr')+'-'+iso.replace(/-/g,''),date:iso,...rest});}}
   S.sessions=out;})(window.STUDIO);
