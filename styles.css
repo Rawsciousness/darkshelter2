@@ -134,3 +134,9 @@ td{overflow-wrap:anywhere}
 .hire-terms{margin-top:14px;border-bottom:1px solid var(--line);padding-bottom:12px}.hire-terms summary{cursor:pointer;font:400 15px/1.5 var(--sans);text-decoration:underline;text-underline-offset:3px}.hire-terms[open] summary{margin-bottom:8px}
 .checkbox-label[hidden]{display:none}
 .policy-modal{max-width:680px}.policy-modal h2{margin-top:18px}.policy-modal #modal-title{margin-top:0}.policy-modal p,.policy-modal li{font:400 16px/1.55 var(--sans)}.agree-line a,.checkbox-label a[data-policy]{text-decoration:underline;text-underline-offset:3px}
+/* Modal close button: smaller, pinned while scrolling, never over the heading */
+#modal .modal-close{position:sticky;top:0;float:right;margin:-20px -12px 0 8px;font-size:22px;line-height:1;width:40px;height:40px;min-width:40px;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--paper)}
+#modal #modal-title{padding-right:44px}
+#modal.lightbox .modal-close{position:absolute;float:none;margin:0;top:8px;right:8px}
+@media(max-width:760px){dialog h2{font-size:26px}#modal .policy-modal h2:not(#modal-title){font-size:20px}#modal .modal-close{margin:-18px -8px 0 6px}}
+#modal .modal-close{border:1px solid var(--line);box-shadow:0 2px 8px #0002}#modal.lightbox .modal-close{box-shadow:none}
