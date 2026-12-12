@@ -132,3 +132,5 @@ td{overflow-wrap:anywhere}
 .info-stack p{font:400 17px/1.5 var(--sans)}.info-stack .help{font-size:14px}.info-stack .m{text-transform:uppercase}
 .session-list .session-option{border-color:var(--ink);background:var(--field)}
 .hire-terms{margin-top:14px;border-bottom:1px solid var(--line);padding-bottom:12px}.hire-terms summary{cursor:pointer;font:400 15px/1.5 var(--sans);text-decoration:underline;text-underline-offset:3px}.hire-terms[open] summary{margin-bottom:8px}
+.checkbox-label[hidden]{display:none}
+.policy-modal{max-width:680px}.policy-modal h2{margin-top:18px}.policy-modal #modal-title{margin-top:0}.policy-modal p,.policy-modal li{font:400 16px/1.55 var(--sans)}.agree-line a,.checkbox-label a[data-policy]{text-decoration:underline;text-underline-offset:3px}
