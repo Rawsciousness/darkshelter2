@@ -120,3 +120,13 @@ td{overflow-wrap:anywhere}
 @media(max-width:1180px){#header .brand-lockup{gap:8px}#header .brand-lockup svg{width:28px;height:34px}#header .brand-lockup .brand-word{font-size:26px}}
 @media(max-width:760px){#header .brand-lockup svg{width:24px;height:29px}#header .brand-lockup .brand-word{font-size:24px}}
 @media(max-width:380px){#header .brand-lockup{gap:6px}#header .brand-lockup svg{width:21px;height:26px}#header .brand-lockup .brand-word{font-size:21px}}
+
+/* Stacked info blocks (darkroom rental) */
+.info-stack>div{padding:16px 0;border-top:1px solid var(--line)}
+.info-stack>div:last-child{border-bottom:1px solid var(--line)}
+.info-stack .m{display:block;margin-bottom:6px}
+.info-stack p{margin:0;text-align:left}
+.info-stack .info-line{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:2px 0}
+.info-stack .help{margin-top:6px}
+.hire-info{margin-bottom:20px}
+.info-stack p{font:400 17px/1.5 var(--sans)}.info-stack .help{font-size:14px}.info-stack .m{text-transform:uppercase}
