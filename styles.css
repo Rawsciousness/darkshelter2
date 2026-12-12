@@ -130,3 +130,4 @@ td{overflow-wrap:anywhere}
 .info-stack .help{margin-top:6px}
 .hire-info{margin-bottom:20px}
 .info-stack p{font:400 17px/1.5 var(--sans)}.info-stack .help{font-size:14px}.info-stack .m{text-transform:uppercase}
+.session-list .session-option{border-color:var(--ink);background:var(--field)}
