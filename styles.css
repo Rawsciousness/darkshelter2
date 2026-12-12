@@ -143,3 +143,9 @@ td{overflow-wrap:anywhere}
 .lens-details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.lens-details summary{cursor:pointer;font:400 15px/1.5 var(--sans);text-decoration:underline;text-underline-offset:3px}
 .lens-list{list-style:none;margin:10px 0;padding:0}.lens-list li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font:400 15px/1.4 var(--sans)}.lens-list small{display:block;color:var(--muted,#777);font-size:13px}.lens-list li>span:last-child{white-space:nowrap}
 .info-stack .info-line{display:block;padding:0}.info-stack .info-line+.info-line{margin-top:10px}.info-stack .info-line span{display:block}.info-stack .info-line span:first-child{font-weight:500}
+/* What we offer: arrow on every row; price under the text on phones */
+.service-row .svc-arrow{display:inline-block;transition:transform .18s}
+.service-row:hover .svc-arrow,.service-row:focus-visible .svc-arrow{transform:translateX(4px)}
+.service-row .price{white-space:nowrap}
+@media(max-width:760px){.service-row{grid-template-columns:24px 1fr;gap:10px;row-gap:8px}.service-row .price{grid-column:2;margin-top:2px}.service-row p{max-width:none}}
+.service-row .svc-arrow{margin-left:.4em}
