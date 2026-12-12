@@ -131,3 +131,4 @@ td{overflow-wrap:anywhere}
 .hire-info{margin-bottom:20px}
 .info-stack p{font:400 17px/1.5 var(--sans)}.info-stack .help{font-size:14px}.info-stack .m{text-transform:uppercase}
 .session-list .session-option{border-color:var(--ink);background:var(--field)}
+.hire-terms{margin-top:14px;border-bottom:1px solid var(--line);padding-bottom:12px}.hire-terms summary{cursor:pointer;font:400 15px/1.5 var(--sans);text-decoration:underline;text-underline-offset:3px}.hire-terms[open] summary{margin-bottom:8px}
