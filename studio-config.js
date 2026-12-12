@@ -9,7 +9,8 @@ window.STUDIO = {
   meetingPlace: {el:'Καλοπαναγιώτης · Μαραθάσα · Κύπρος',en:'Kalopanayiotis · Marathasa · Cyprus'},
   email: 'info@darkshelter.studio',
   phone: '+357-96530552',
-  visitHours: {el:'Τρίτη–Κυριακή · με ραντεβού',en:'Tuesday–Sunday · by appointment'},
+  /* TODO when Stripe is live: change to 'Tuesday–Sunday · book online' / 'Τρίτη–Κυριακή · κράτηση online' */
+  visitHours: {el:'Τρίτη–Κυριακή · κράτηση εκ των προτέρων',en:'Tuesday–Sunday · book in advance'},
   mapUrl:'https://www.google.com/maps/search/?api=1&query=Armarolla%2C%20Anefanis%201%2C%20Kalopanayiotis%2C%20Cyprus',
   timezone:'Europe/Nicosia',
   defaultLanguage:'en',
