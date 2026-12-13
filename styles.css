@@ -173,3 +173,4 @@ footer .c4 p a{white-space:nowrap}
  .dr-process .steps-photo{margin-top:0}
  .dr-process .steps-photo .photo,.dr-process .steps-photo figure,.dr-process .steps-photo img{aspect-ratio:1/1!important}
 }
+@media(min-width:901px){.hero-copy .lead,.film-option,.film-option .lead{max-width:600px!important;width:100%}}
