@@ -159,3 +159,17 @@ footer .c4 p a{white-space:nowrap}
 .entry-banner .entry-tagline{max-width:none}.entry-banner h2{max-width:20ch}
 .dr-option-title{font-size:clamp(32px,3.4vw,50px)!important;line-height:1.08;max-width:18ch;margin:0 0 14px}.film-option .dr-option-title{margin-top:0}
 .dr-option-title{max-width:none!important}
+/* Darkroom page: laptop layout fixes (phone unchanged) */
+.dr-process .steps-head-d{display:none}
+.dr-process .steps-photo{margin-top:24px}
+@media(min-width:901px){
+ .hero-copy .lead,.film-option{max-width:52ch}
+ .film-option{width:100%}
+ .dr-details td:last-child{text-align:left}
+ .dr-details td{vertical-align:top}
+ .dr-bring,.dr-bring + .film-link{font:400 15px/1.55 var(--sans)!important;margin:16px 0}
+ .dr-process .steps-head-m{display:none}
+ .dr-process .steps-head-d{display:block;margin:0 0 20px}
+ .dr-process .steps-photo{margin-top:0}
+ .dr-process .steps-photo .photo,.dr-process .steps-photo figure,.dr-process .steps-photo img{aspect-ratio:1/1!important}
+}
