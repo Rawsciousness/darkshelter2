@@ -180,5 +180,4 @@ footer .c4 p a{white-space:nowrap}
 @media(min-width:901px){.dr-process .grid{align-items:stretch}.dr-process .c5{display:flex;flex-direction:column}.dr-process .steps-photo{flex:1;display:flex;margin-top:0}.dr-process .steps-photo .photo{aspect-ratio:auto!important;height:100%;min-height:100%}.dr-process .steps-photo img{aspect-ratio:auto!important;height:100%}}
 @media(min-width:901px){.dr-desc p{max-width:700px}}
 @media(min-width:901px){.club-details{align-items:stretch}.club-details>.c8{display:flex}.club-details>.c8>.photo{aspect-ratio:auto!important;height:100%}.club-details>.c8>.photo img{aspect-ratio:auto!important;height:100%}}
-@media(max-width:760px){.club-details>.c7{order:2}.club-details>.c5{order:1}}
 @media(min-width:901px){.club-details>.c7{display:flex}.club-details>.c7>.photo{aspect-ratio:auto!important;height:100%}.club-details>.c7>.photo img{aspect-ratio:auto!important;height:100%}}
