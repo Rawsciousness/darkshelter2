@@ -183,3 +183,4 @@ footer .c4 p a{white-space:nowrap}
 @media(min-width:901px){.club-details>.c7{display:flex}.club-details>.c7>.photo{aspect-ratio:auto!important;height:100%}.club-details>.c7>.photo img{aspect-ratio:auto!important;height:100%}}
 .cam-hero-img .photo,.cam-hero-img .photo img{aspect-ratio:4/3!important;height:auto!important}
 @media(min-width:901px){.chips-m{display:none}}@media(max-width:900px){.chips-d{display:none!important}}
+@media(min-width:901px){.cam-hero-grid{align-items:stretch}.cam-hero-img{display:flex;flex-direction:column}.cam-hero-img .photo{flex:1;aspect-ratio:auto!important;min-height:0}.cam-hero-img .photo img{aspect-ratio:auto!important;height:100%!important}}
