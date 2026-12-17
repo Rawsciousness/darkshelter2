@@ -35,6 +35,12 @@ window.STUDIO = {
     {day:4,type:'hire',start:'14:00',end:'18:00',hours:4,capacity:2}
   ],
   weeksAhead:12,
+  /* Camera rental: one day only. Season runs from the last Sunday of March (clocks forward)
+     to the day before the last Sunday of October (clocks back). From film to print runs all year. */
+  rentalDays:[2,4,5,6,0],
+  collectSlots:['08:00','08:30','09:00','09:30'],
+  returnRental:'18:30–20:30',
+  returnFilm:'18:30–19:30',
   closed:[],
   /* Extra lenses: rented at Armarolla, shown under cameras with the same mount. */
   lenses:[
