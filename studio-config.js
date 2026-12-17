@@ -22,7 +22,7 @@ window.STUDIO = {
     filmPackage:{adult:30,child:20},
     /* Darkroom rental: price per booking (up to 2 people) */
     hire:{four:55,eight:90}},
-  /* Weekly timetable (0=Sunday … 6=Saturday). Monday closed; Tuesday & Thursday darkroom rental (by enquiry).
+  /* Weekly timetable (0=Sunday … 6=Saturday). Monday closed; Darkroom rental Tue & Thu afternoons, Wed full day (returning renters).
      Dates are generated automatically weeksAhead into the future; list any closed dates in closed. */
   timetable:[
     {day:3,type:'club',start:'09:00',end:'15:00',capacity:2},
@@ -30,12 +30,9 @@ window.STUDIO = {
     {day:6,type:'darkroom',start:'14:00',end:'18:00',capacity:4},
     {day:0,type:'darkroom',start:'14:00',end:'18:00',capacity:4},
     /* Darkroom rental (independent access). returningOnly: no first sessions that day. */
-    {day:2,type:'hire',start:'09:00',end:'17:00',hours:8,capacity:2},
+    {day:2,type:'hire',start:'14:00',end:'18:00',hours:4,capacity:2},
     {day:3,type:'hire',start:'09:00',end:'17:00',hours:8,capacity:2,returningOnly:true},
-    {day:4,type:'hire',start:'14:00',end:'18:00',hours:4,capacity:2},
-    {day:5,type:'hire',start:'09:00',end:'13:00',hours:4,capacity:2},
-    {day:6,type:'hire',start:'09:00',end:'13:00',hours:4,capacity:2},
-    {day:0,type:'hire',start:'09:00',end:'13:00',hours:4,capacity:2}
+    {day:4,type:'hire',start:'14:00',end:'18:00',hours:4,capacity:2}
   ],
   weeksAhead:12,
   closed:[],
