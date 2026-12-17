@@ -49,7 +49,7 @@ const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:CFG.timezone,year:'num
 const dateText=(iso,short=false)=>new Intl.DateTimeFormat(loc(),{weekday:short?'short':'long',day:'numeric',month:short?'short':'long',year:short?undefined:'numeric',timeZone:'UTC'}).format(new Date(iso+'T12:00:00Z'));
 const bookings=()=>{const a=store.get(KEY,[]);return Array.isArray(a)?a.filter(r=>r&&typeof r.id==='string'&&typeof r.type==='string'):[];};
 const booked=s=>bookings().filter(b=>b.type==='workshop'&&b.sessionId===s.id&&b.status!=='cancelled').reduce((a,b)=>a+(Number(b.participants)||0),0);
-const remaining=s=>{const n=booked(s);return (s.type==='darkroom'&&!s.shared)||s.type==='hire'?(n>0?0:s.capacity):Math.max(0,s.capacity-n);};
+const remaining=s=>{const n=booked(s);return (s.type==='darkroom'&&!s.shared)||s.type==='hire'||s.type==='club'?(n>0?0:s.capacity):Math.max(0,s.capacity-n);};
 const nowHM=()=>new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Nicosia',hour:'2-digit',minute:'2-digit',hour12:false});
 const sessions=(type=state.bookingType)=>CFG.sessions.filter(s=>s.type===type&&s.date>=today()&&!(s.date===today()&&nowHM()>=s.start)&&!(state.filmMode&&type==='darkroom'&&s.shared)&&!(s.shared&&today()>addDays(s.date,-(s.decideDaysBefore||2))&&booked(s)===0));
 const selectedSession=()=>CFG.sessions.find(s=>s.id===state.session);
@@ -78,7 +78,7 @@ const darkroomTotal=(a,k)=>Number.isInteger(a)&&Number.isInteger(k)&&a>=1&&a<=2&
 const personFrom=type=>type==='club'?CFG.prices.club:DR().shared;
 const sessionTitle=s=>s.type==='club'?C().typeClub:s.type==='hire'?C().typeHire:s.shared?C().typeShared:C().typePrivate;
 const sessionPrice=s=>{const c=C();return s.type==='club'?priceFrom('club'):s.type==='hire'?`${money(hirePrice(s))} ${c.perBooking}`:s.shared?`${money(DR().shared)} ${c.perPersonLong}`:`${c.from} ${money(DR().one)}`;};
-const placesText=s=>{const c=C(),r=remaining(s);if(!r)return c.fullyBooked;if((s.type==='darkroom'&&!s.shared)||s.type==='hire')return c.availableLbl;if(s.shared&&booked(s)>0&&booked(s)<(s.minimum||2))return c.needOneMore;return r+' '+c.seats;};
+const placesText=s=>{const c=C(),r=remaining(s);if(!r)return c.fullyBooked;if((s.type==='darkroom'&&!s.shared)||s.type==='hire'||s.type==='club')return c.availableLbl;if(s.shared&&booked(s)>0&&booked(s)<(s.minimum||2))return c.needOneMore;return r+' '+c.seats;};
 const decideBy=s=>addDays(s.date,-(s.decideDaysBefore||2));
 const sharedRule=iso=>C().sharedRule.replace('{date}',dateText(iso));
 const isPending=r=>{if(r.status!=='pending')return false;const s=CFG.sessions.find(x=>x.id===r.sessionId);return !s||booked(s)<(s.minimum||2);};
