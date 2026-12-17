@@ -1,8 +1,8 @@
 {
-  "version": "431dae952260",
+  "version": "5f1e4a39cf40",
   "assets": {
     "styles.css": "styles.css?v=fa0dcf45a1fe",
-    "studio-config.js": "studio-config.js?v=3a08ad5f3d2a",
-    "app.js": "app.js?v=e69e1fd29dd9"
+    "studio-config.js": "studio-config.js?v=ee8e41917ef9",
+    "app.js": "app.js?v=295a0a0dce64"
   }
 }

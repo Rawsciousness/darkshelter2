@@ -14,7 +14,7 @@ window.STUDIO = {
   mapUrl:'https://www.google.com/maps/search/?api=1&query=Armarolla%2C%20Anefanis%201%2C%20Kalopanayiotis%2C%20Cyprus',
   timezone:'Europe/Nicosia',
   defaultLanguage:'en',
-  prices:{club:220,clubPrivate:380,
+  prices:{club:180,clubPrivate:250,
     /* Darkroom, 4 hours. Weekend: one booking takes the whole session (private 1 adult, semi-private 2 adults);
        each child aged 12+ adds a fixed amount. Friday: shared, price per person, adults only. */
     darkroom:{one:170,two:240,child:20,shared:120},
