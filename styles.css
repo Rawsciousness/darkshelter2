@@ -188,3 +188,7 @@ footer .c4 p a{white-space:nowrap}
 @media(max-width:760px){.booking-type-tabs{gap:6px}.booking-type-tabs .chip{min-height:40px;padding:8px 8px;font-size:11px;letter-spacing:0}}
 .day.taken{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted);opacity:.85}
 .rent-camera{margin-bottom:24px}
+.day.rent-open{border-color:var(--line)}
+.day.rent-open::after{content:'';width:4px;height:4px;background:var(--red);position:absolute;bottom:5px}
+.day.rent-open[aria-pressed=true]::after{background:var(--paper)}
+.day.taken{border-color:var(--line);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:var(--ink);opacity:1}
