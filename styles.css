@@ -201,3 +201,8 @@ footer .c4 p a{white-space:nowrap}
 #modal .modal-head .modal-close{position:static;float:none;margin:-6px -8px 0 0;flex:none}
 #modal:not(.lightbox) #modal-content{overflow:auto;overscroll-behavior:contain;padding:20px 36px 30px;flex:1 1 auto;min-height:0}
 @media (max-width:600px){#modal .modal-head{padding:18px 12px 12px 20px}#modal:not(.lightbox) #modal-content{padding:16px 20px 24px}}
+.book-bar{display:none}
+@media (max-width:900px){.book-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -4px 14px #0001;transition:transform .2s}
+.book-bar span{display:grid;line-height:1.25}.book-bar small{font-size:12px;color:var(--muted)}.book-bar strong{font:400 22px/1.2 var(--serif)}.book-bar .btn{min-height:44px;padding:0 22px}
+.book-bar.bar-hide{transform:translateY(110%)}
+body:has(.book-bar) footer{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}}
