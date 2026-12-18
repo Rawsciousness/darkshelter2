@@ -195,3 +195,9 @@ footer .c4 p a{white-space:nowrap}
 @media (max-width:600px){.club-part{grid-template-columns:1fr}}
 #modal .modal-close{-webkit-appearance:none;appearance:none;border:0;box-shadow:none;background:transparent;color:var(--ink);padding:0}#modal h2{padding-right:44px}
 #modal:focus{outline:none}
+#modal[open]:not(.lightbox){display:flex;flex-direction:column;overflow:hidden;padding:0}
+#modal .modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 20px 14px 36px;border-bottom:1px solid var(--line);flex:none}
+#modal .modal-head h2{margin:0;padding-right:0}
+#modal .modal-head .modal-close{position:static;float:none;margin:-6px -8px 0 0;flex:none}
+#modal:not(.lightbox) #modal-content{overflow:auto;overscroll-behavior:contain;padding:20px 36px 30px;flex:1 1 auto;min-height:0}
+@media (max-width:600px){#modal .modal-head{padding:18px 12px 12px 20px}#modal:not(.lightbox) #modal-content{padding:16px 20px 24px}}
