@@ -192,3 +192,4 @@ footer .c4 p a{white-space:nowrap}
 .day.rent-open::after{content:'';width:4px;height:4px;background:var(--red);position:absolute;bottom:5px}
 .day.rent-open[aria-pressed=true]::after{background:var(--paper)}
 .day.taken{border-color:var(--line);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:var(--ink);opacity:1}
+@media (max-width:600px){.club-part{grid-template-columns:1fr}}
