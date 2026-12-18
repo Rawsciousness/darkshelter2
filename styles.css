@@ -194,3 +194,4 @@ footer .c4 p a{white-space:nowrap}
 .day.taken{border-color:var(--line);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:var(--ink);opacity:1}
 @media (max-width:600px){.club-part{grid-template-columns:1fr}}
 #modal .modal-close{-webkit-appearance:none;appearance:none;border:0;box-shadow:none;background:transparent;color:var(--ink);padding:0}#modal h2{padding-right:44px}
+#modal:focus{outline:none}
