@@ -187,4 +187,3 @@ footer .c4 p a{white-space:nowrap}
 @media(max-width:900px){.book-photo-club{display:none}}
 @media(max-width:760px){.booking-type-tabs{gap:6px}.booking-type-tabs .chip{min-height:40px;padding:8px 8px;font-size:11px;letter-spacing:0}}
 .day.taken{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted);opacity:.85}
-@media(max-width:760px){.booking-type-tabs.tabs-d{display:none}.tabs-top{padding-top:20px}}@media(min-width:761px){.tabs-top{display:none}}
