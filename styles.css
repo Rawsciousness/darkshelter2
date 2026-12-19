@@ -267,3 +267,11 @@ main:has(.rdn) #workshop-form label{font-weight:500}
 
 #footer .bottom,#footer .bottom a{font-size:13px}
 main:has(.rdn) .form-total>span{font-size:15px;font-weight:500}main:has(.rdn) .form-total>span small{font-weight:400}
+.price-sum{margin-top:16px}
+.price-sum p{margin:0;font:400 16px/1.5 var(--sans);color:var(--ink)}
+.price-sum .ps-main{font-size:17px}
+.price-sum .ps-main strong{font-weight:600;font-size:20px;margin-right:4px}
+.price-sum .ps-note{color:var(--muted);font-size:15px;margin:4px 0 14px}
+.price-sum .ps-kv strong{font-weight:600}
+.price-sum .ps-kv+.ps-kv{margin-top:2px}
+main:has(.rdn) .price-sum p{font-weight:400;font-size:16px}main:has(.rdn) .price-sum .ps-main{font-size:17px;font-weight:500}main:has(.rdn) .price-sum .ps-note{color:var(--muted);font-size:15px}
