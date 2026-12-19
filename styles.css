@@ -215,3 +215,17 @@ body:has(.book-bar) footer{padding-bottom:calc(100px + env(safe-area-inset-botto
 .session-detail .ds{display:none}
 @media(max-width:760px){.session-detail .dl,.session-detail .tl{display:none}.session-detail .ds{display:inline}.session-detail h2{font-size:24px;line-height:1.25}.session-detail h2+.space-top{margin-top:4px}}
 #party-help:empty{display:none}
+.hire-top{margin:0 0 32px;padding:0 0 26px;border-bottom:1px solid var(--line)}
+.hire-top .ht-m{display:none}
+.ht-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.ht-cols .m,.hire-more .m{display:block;margin-bottom:8px}
+.ht-cols p{margin:0 0 4px}
+.hire-more{margin-top:20px}
+.hire-more summary{cursor:pointer;font-weight:500;list-style:none;display:inline-flex;gap:8px;align-items:center}
+.hire-more summary::-webkit-details-marker{display:none}
+.hire-more summary::after{content:'▾';transition:transform .2s}
+.hire-more[open] summary::after{transform:rotate(180deg)}
+.hire-more .info-stack{margin-top:14px}
+@media(max-width:760px){.hire-top .ht-d{display:none}.hire-top .ht-m{display:block}.hire-top{margin-bottom:22px;padding-bottom:18px}.ht-m p{margin:0 0 6px}}
+.hire-top{border-bottom:0;padding-bottom:0}
+.ht-cols .info-line{display:block;margin:0 0 8px}.ht-cols .info-line span{display:block}.ht-cols .info-line span+span{color:var(--muted)}
