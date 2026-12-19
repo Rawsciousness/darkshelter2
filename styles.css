@@ -260,3 +260,10 @@ main:has(.rdn) .lead{font-size:20px}
 main:has(.rdn) #workshop-form label{font-weight:500}
 @media(max-width:760px){main:has(.rdn) .lead{font-size:18px}}
 @media(max-width:760px){main:has(.rdn) h1,main:has(.rdn) h2{font-weight:400}}
+/* footer readability */
+#footer .m{font:600 12.5px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#footer p,#footer a{font-size:15px}
+#footer p{color:var(--ink)}
+
+#footer .bottom,#footer .bottom a{font-size:13px}
+main:has(.rdn) .form-total>span{font-size:15px;font-weight:500}main:has(.rdn) .form-total>span small{font-weight:400}
