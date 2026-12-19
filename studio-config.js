@@ -34,7 +34,7 @@ window.STUDIO = {
     {day:3,type:'hire',start:'09:00',end:'17:00',hours:8,capacity:2,returningOnly:true},
     {day:4,type:'hire',start:'14:00',end:'18:00',hours:4,capacity:2}
   ],
-  weeksAhead:12,
+  weeksAhead:53,
   /* Camera rental: one day only. Season runs from the last Sunday of March (clocks forward)
      to the day before the last Sunday of October (clocks back). From film to print runs all year. */
   rentalDays:[2,4,5,6,0],
