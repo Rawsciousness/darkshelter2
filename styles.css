@@ -248,16 +248,16 @@ main:has(.rd) .day.available:not([aria-pressed=true]){font-weight:600;color:var(
 main:has(.rd) .day:not(.available):not([aria-pressed=true]){opacity:.6}
 main:has(.rd) .weekday{font:600 12px var(--sans);color:var(--char)}
 main:has(.rd) input[type=checkbox]{width:20px;height:20px;min-height:20px;flex:none;margin-top:2px}
-main:has(.rd) #workshop-form label{font-size:15px}
+main:has(.rd) :is(#workshop-form,#rental-form) label{font-size:15px}
 main:has(.rd) .session-detail .info-stack{margin-top:10px}
 main:has(.rd) .session-detail .info-stack>div{border:0;padding:0}
-@media(max-width:760px){main:has(.rd) #workshop-form .form-grid{grid-template-columns:1fr}}
+@media(max-width:760px){main:has(.rd) :is(#workshop-form,#rental-form) .form-grid{grid-template-columns:1fr}}
 /* Apple-like reading trial: Negative to print only */
 :root:not([data-theme=dark]) main:has(.rdn){--char:#171717}
 main:has(.rdn) .lead,main:has(.rdn) .session-detail p,main:has(.rdn) .info-stack p{font-weight:500;color:var(--ink)}
 main:has(.rdn) .info-stack p,main:has(.rdn) .session-detail p{font-size:17px}
 main:has(.rdn) .lead{font-size:20px}
-main:has(.rdn) #workshop-form label{font-weight:500}
+main:has(.rdn) :is(#workshop-form,#rental-form) label{font-weight:500}
 @media(max-width:760px){main:has(.rdn) .lead{font-size:18px}}
 @media(max-width:760px){main:has(.rdn) h1,main:has(.rdn) h2{font-weight:400}}
 /* footer readability */
@@ -275,3 +275,4 @@ main:has(.rdn) .form-total>span{font-size:15px;font-weight:500}main:has(.rdn) .f
 .price-sum .ps-kv strong{font-weight:600}
 .price-sum .ps-kv+.ps-kv{margin-top:2px}
 main:has(.rdn) .price-sum p{font-weight:400;font-size:16px}main:has(.rdn) .price-sum .ps-main{font-size:17px;font-weight:500}main:has(.rdn) .price-sum .ps-note{color:var(--muted);font-size:15px}
+.price-sum .space{margin-top:14px}.price-sum .ps-kv+.ps-note{margin-top:8px}
