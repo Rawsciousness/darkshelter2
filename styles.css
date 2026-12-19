@@ -230,25 +230,25 @@ body:has(.book-bar) footer{padding-bottom:calc(100px + env(safe-area-inset-botto
 .hire-top{border-bottom:0;padding-bottom:0}
 .ht-cols .info-line{display:block;margin:0 0 8px}.ht-cols .info-line span{display:block}.ht-cols .info-line span+span{color:var(--muted)}
 /* readability trial: darkroom rental booking only */
-:root:not([data-theme=dark]) main:has(.hire-top){--muted:#55554f}
-main:has(.hire-top) .lead,main:has(.hire-top) .hire-top p,main:has(.hire-top) .hire-top strong,main:has(.hire-top) .session-detail p,main:has(.hire-top) .hire-more summary{font-family:var(--sans)}
-main:has(.hire-top) .lead{font-size:18px;line-height:1.55}
-main:has(.hire-top) .hire-top p,main:has(.hire-top) .hire-top strong{font-size:16px;line-height:1.6}
-main:has(.hire-top) .hire-top strong{font-weight:600}
-main:has(.hire-top) .hire-more summary{font-size:16px;font-weight:600}
-main:has(.hire-top) .eyebrow,main:has(.hire-top) .m,main:has(.hire-top) .tabs-label{font:600 12.5px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase}
-main:has(.hire-top) .tabs-label{text-transform:none;letter-spacing:0;font-size:14px;font-weight:500}
-main:has(.hire-top) .booking-type-tabs .chip{font:500 14px/1.3 var(--sans);letter-spacing:0}
-main:has(.hire-top) .form-total small,main:has(.hire-top) .help{font-size:13.5px}
-main:has(.hire-top) .session-detail p{font-size:16px}
-@media(max-width:760px){main:has(.hire-top) .lead{font-size:17px}main:has(.hire-top) .booking-type-tabs .chip{font-size:13px}}
+:root:not([data-theme=dark]) main:has(.rd){--muted:#55554f}
+main:has(.rd) .lead,main:has(.rd) .hire-top p,main:has(.rd) .hire-top strong,main:has(.rd) .session-detail p,main:has(.rd) .hire-more summary{font-family:var(--sans)}
+main:has(.rd) .lead{font-size:18px;line-height:1.55}
+main:has(.rd) .hire-top p,main:has(.rd) .hire-top strong{font-size:16px;line-height:1.6}
+main:has(.rd) .hire-top strong{font-weight:600}
+main:has(.rd) .hire-more summary{font-size:16px;font-weight:600}
+main:has(.rd) .eyebrow,main:has(.rd) .m,main:has(.rd) .tabs-label{font:600 12.5px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+main:has(.rd) .tabs-label{text-transform:none;letter-spacing:0;font-size:14px;font-weight:500}
+main:has(.rd) .booking-type-tabs .chip{font:500 14px/1.3 var(--sans);letter-spacing:0}
+main:has(.rd) .form-total small,main:has(.rd) .help{font-size:13.5px}
+main:has(.rd) .session-detail p{font-size:16px}
+@media(max-width:760px){main:has(.rd) .lead{font-size:17px}main:has(.rd) .booking-type-tabs .chip{font-size:13px}}
 /* darkroom rental trial, round 2 */
-main:has(.hire-top) .day{font-size:16px}
-main:has(.hire-top) .day.available:not([aria-pressed=true]){font-weight:600;color:var(--ink)}
-main:has(.hire-top) .day:not(.available):not([aria-pressed=true]){opacity:.6}
-main:has(.hire-top) .weekday{font:600 12px var(--sans);color:var(--char)}
-main:has(.hire-top) input[type=checkbox]{width:20px;height:20px;min-height:20px;flex:none;margin-top:2px}
-main:has(.hire-top) #workshop-form label{font-size:15px}
-main:has(.hire-top) .session-detail .info-stack{margin-top:10px}
-main:has(.hire-top) .session-detail .info-stack>div{border:0;padding:0}
-@media(max-width:760px){main:has(.hire-top) #workshop-form .form-grid{grid-template-columns:1fr}}
+main:has(.rd) .day{font-size:16px}
+main:has(.rd) .day.available:not([aria-pressed=true]){font-weight:600;color:var(--ink)}
+main:has(.rd) .day:not(.available):not([aria-pressed=true]){opacity:.6}
+main:has(.rd) .weekday{font:600 12px var(--sans);color:var(--char)}
+main:has(.rd) input[type=checkbox]{width:20px;height:20px;min-height:20px;flex:none;margin-top:2px}
+main:has(.rd) #workshop-form label{font-size:15px}
+main:has(.rd) .session-detail .info-stack{margin-top:10px}
+main:has(.rd) .session-detail .info-stack>div{border:0;padding:0}
+@media(max-width:760px){main:has(.rd) #workshop-form .form-grid{grid-template-columns:1fr}}
