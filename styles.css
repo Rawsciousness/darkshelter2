@@ -252,3 +252,10 @@ main:has(.rd) #workshop-form label{font-size:15px}
 main:has(.rd) .session-detail .info-stack{margin-top:10px}
 main:has(.rd) .session-detail .info-stack>div{border:0;padding:0}
 @media(max-width:760px){main:has(.rd) #workshop-form .form-grid{grid-template-columns:1fr}}
+/* Apple-like reading trial: Negative to print only */
+:root:not([data-theme=dark]) main:has(.rdn){--char:#171717}
+main:has(.rdn) .lead,main:has(.rdn) .session-detail p,main:has(.rdn) .info-stack p{font-weight:500;color:var(--ink)}
+main:has(.rdn) .info-stack p,main:has(.rdn) .session-detail p{font-size:17px}
+main:has(.rdn) .lead{font-size:20px}
+main:has(.rdn) #workshop-form label{font-weight:500}
+@media(max-width:760px){main:has(.rdn) .lead{font-size:18px}}
