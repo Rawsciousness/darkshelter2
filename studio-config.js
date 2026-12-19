@@ -41,6 +41,7 @@ window.STUDIO = {
   collectSlots:['08:00','08:30','09:00','09:30'],
   returnRental:'18:30–20:30',
   returnFilm:'18:30–19:30',
+  /* Extra closed days, e.g. '2027-08-15'. Christmas Day, New Year's Day and Orthodox Easter Sunday are closed automatically. */
   closed:[],
   /* Extra lenses: rented at Armarolla, shown under cameras with the same mount. */
   lenses:[
@@ -77,8 +78,11 @@ window.STUDIO = {
       description:{el:'Πλαστικός φακός, διαρροές φωτός και ονειρικό βινιετάρισμα. Τετράγωνα καρέ σε φιλμ 120, και κάθε ρολό μια μικρή έκπληξη.',en:'A plastic lens, light leaks and dreamy vignettes. Square frames on 120 film, and every roll a small surprise.'}}
   ]
 };
+/* Closed days: Christmas Day, New Year's Day, Orthodox Easter Sunday, plus the closed list. */
+(function(S){const pad=n=>String(n).padStart(2,'0');const easter=y=>{const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,m=Math.floor((d+e+114)/31),day=((d+e+114)%31)+1;const t=new Date(Date.UTC(y,m-1,day)+13*864e5);return `${t.getUTCFullYear()}-${pad(t.getUTCMonth()+1)}-${pad(t.getUTCDate())}`;};
+  S.isClosed=iso=>{const md=iso.slice(5);return md==='12-25'||md==='01-01'||iso===easter(+iso.slice(0,4))||S.closed.includes(iso);};})(window.STUDIO);
 /* Build the session list from the timetable. */
 (function(S){const pad=n=>String(n).padStart(2,'0'),now=new Date(),start=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())),out=[];
-  for(let i=0;i<S.weeksAhead*7;i++){const d=new Date(start.getTime()+i*864e5),iso=`${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`;if(S.closed.includes(iso))continue;
+  for(let i=0;i<S.weeksAhead*7;i++){const d=new Date(start.getTime()+i*864e5),iso=`${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`;if(S.isClosed(iso))continue;
     for(const t of S.timetable)if(t.day===d.getUTCDay()){const {day,...rest}=t;out.push({id:(t.type==='club'?'club':t.type==='hire'?'hire':t.shared?'sh':'dr')+'-'+iso.replace(/-/g,''),date:iso,...rest});}}
   S.sessions=out;})(window.STUDIO);
