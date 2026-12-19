@@ -259,3 +259,4 @@ main:has(.rdn) .info-stack p,main:has(.rdn) .session-detail p{font-size:17px}
 main:has(.rdn) .lead{font-size:20px}
 main:has(.rdn) #workshop-form label{font-weight:500}
 @media(max-width:760px){main:has(.rdn) .lead{font-size:18px}}
+@media(max-width:760px){main:has(.rdn) h1,main:has(.rdn) h2{font-weight:400}}
