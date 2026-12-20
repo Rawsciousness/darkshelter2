@@ -305,3 +305,8 @@ html.menu-open #header{position:fixed;top:0;left:0;right:0;z-index:90}
 [data-theme=dark]:has(main .sl) .day[aria-pressed=true]::after{background:#140c0b}
 [data-theme=dark]:has(main .sl) .day.available::after{background:#e5483c;box-shadow:0 0 6px #e5483c}
 [data-theme=dark]:has(main .sl) header,[data-theme=dark]:has(main .sl) .book-bar{background:#140c0b}
+.home-hire{margin:18px 0 0;font:400 16px/1.55 var(--sans);color:var(--char)}
+.take-home{font:400 20px/1.55 var(--sans);color:var(--ink);margin:0}
+main:has(.rd) .service-row p,main:has(.rd) .section p:not(.cap):not(.eyebrow):not(.m){font-family:var(--sans)}
+@media(max-width:760px){.take-home{font-size:18px}}
+main:has(.rd) .service-row .price{font:500 14px/1.4 var(--sans);letter-spacing:0}main:has(.rd) .service-row h3{font-weight:400}@media(max-width:760px){main:has(.rd) .service-row h3{font-weight:400}}
