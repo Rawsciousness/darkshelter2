@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choose your day, film strip preview</title>
+<meta name="claude:search" content="A preview of one website section: three workshop choices shown as frames on a strip of black-and-white film, like a darkroom contact sheet. On a laptop the frames sit side by side and light up when pointed at; on a phone the strip swipes sideways like advancing film. Each photo slowly develops the first time it is seen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f1efe9;--ink:#171717;--char:#33332f;--muted:#686862;--line:#1717172c;--film:#1c1b19;--edge:#e8b04a;--serif:'Newsreader',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+@media(max-width:760px){.wrap{padding:0 20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.note{background:var(--ink);color:var(--paper);font:400 13px/1.5 var(--sans);text-align:center;padding:8px 16px}
+.note button{font:inherit;color:inherit;background:none;border:1px solid #fff6;border-radius:2px;padding:4px 10px;margin-left:10px;cursor:pointer;min-height:32px}
+</style>
+<div class="note">Preview only, not on the site yet. <button id="replay" type="button">Develop again</button></div>
+
+<style>
+.sec{padding:56px 0 64px}
+.sec h2{font:400 clamp(34px,4vw,48px)/1.05 var(--serif);margin:0 0 28px;letter-spacing:-.01em}
+.strip{background:var(--film);padding:26px 0;position:relative;
+ background-image:radial-gradient(circle at 50% 50%,var(--paper) 0 3.2px,transparent 3.6px),radial-gradient(circle at 50% 50%,var(--paper) 0 3.2px,transparent 3.6px);
+ background-size:20px 12px,20px 12px;background-repeat:repeat-x;background-position:6px 7px,6px calc(100% - 7px)}
+.track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0 18px}
+.frame{display:block;text-decoration:none;color:inherit;position:relative}
+.edge{display:flex;justify-content:space-between;font:400 11px/1 var(--mono);color:var(--edge);opacity:.75;letter-spacing:.06em;padding:0 2px 7px}
+.edge.b{padding:7px 2px 0}
+.pic{aspect-ratio:3/2;overflow:hidden;background:#f4f1ea}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;
+ filter:grayscale(1) brightness(1.9) contrast(.25);opacity:.15;transition:filter 2.6s ease-out,opacity 2.6s ease-out}
+.frame.dev .pic img{filter:grayscale(1) brightness(.8) contrast(1.05);opacity:1}
+.frame.dev.lit .pic img{filter:grayscale(0) brightness(1) contrast(1)}.frame.done .pic img{transition:filter .5s,opacity .5s}
+.cap{padding:20px 2px 0}
+.cap .n{font:400 12px/1 var(--mono);color:var(--muted)}
+.cap h3{font:400 25px/1.15 var(--serif);margin:8px 0 8px}
+.cap p{margin:0 0 12px;color:var(--char);font-size:15.5px;max-width:42ch}
+.cap .pr{font-weight:500;font-size:15px}
+.frame:hover .cap h3,.frame.lit .cap h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.hire{margin:26px 0 0;font-size:15.5px}
+.hire a{color:inherit}
+@media(hover:hover) and (min-width:761px){.frame:hover .pic img{filter:grayscale(0) brightness(1) contrast(1);transition:filter .5s}}
+@media(max-width:760px){
+ .bleed{margin:0 -20px}
+ .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
+ .track::-webkit-scrollbar{display:none}
+ .frame{flex:0 0 80%;scroll-snap-align:center}
+ .caps .frame{flex:none}
+ .dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+ .dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .3s}
+ .dots i.on{background:var(--ink)}
+}
+@media(min-width:761px){.dots{display:none}}
+.capbox{min-height:0}
+</style>
+<section class="sec">
+ <div class="wrap">
+  <h2>Choose your day</h2>
+  <div class="bleed">
+   <div class="strip"><div class="track" id="track"></div></div>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div id="capOne"></div>
+  <p class="hire">Already print? <a href="#">Rent the darkroom and work at your own pace →</a> · from €55</p>
+ </div>
+</section>
+
+<script>
+{
+const days=[
+ {img:'../../workshop-small.webp',pos:'50% 50%',n:'01',t:'Print your own photographs',p:'Four guided hours in the darkroom, for beginners. Bring your black-and-white negatives, or shoot them first with one of our cameras the day before.',pr:'from €120 per person →'},
+ {img:'../../photo-large-small.webp',pos:'50% 40%',n:'02',t:'A day with a 4×5 camera',p:'One sheet of film, one picture at a time. A slow, beginner-friendly day with a large-format camera, with lunch in the village.',pr:'from €180 per person →'},
+ {img:'../../cameras-small.webp',pos:'50% 55%',n:'03',t:'Take a film camera for the day',p:'Choose a camera from our collection and spend the day on film. We develop your black-and-white rolls.',pr:'from €8 per day →'}
+];
+const track=document.getElementById('track'),dots=document.getElementById('dots'),capOne=document.getElementById('capOne');
+const phone=matchMedia('(max-width:760px)');
+const cap=d=>`<div class="cap"><span class="n">${d.n}</span><h3>${d.t}</h3><p>${d.p}</p><span class="pr">${d.pr}</span></div>`;
+track.innerHTML=days.map((d,i)=>`<a class="frame" href="#" data-i="${i}"><div class="edge"><span>${d.n} ▸</span><span>DARKSHELTER 400</span></div><div class="pic"><img src="${d.img}" alt="" style="object-position:${d.pos}"></div><div class="edge b"><span>${d.n}A</span><span>KALOPANAYIOTIS</span></div><div class="capin"></div></a>`).join('');
+dots.innerHTML=days.map(()=>'<i></i>').join('');
+const frames=[...track.children];
+let cur=0;
+function layout(){
+ if(phone.matches){frames.forEach(f=>f.querySelector('.capin').innerHTML='');capOne.innerHTML=cap(days[cur]);}
+ else{capOne.innerHTML='';frames.forEach((f,i)=>{f.querySelector('.capin').innerHTML='';});
+  // on laptop captions sit under the strip, in the same 3 columns
+  capOne.innerHTML='<div class="track caps" style="padding:0 18px">'+days.map(cap).join('')+'</div>';}
+}
+function setCur(i){cur=i;frames.forEach((f,k)=>f.classList.toggle('lit',phone.matches&&k===i));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));if(phone.matches)capOne.innerHTML=cap(days[i]);develop(frames[i]);}
+function develop(f){if(!f.classList.contains('dev'))setTimeout(()=>{f.classList.add('dev');setTimeout(()=>f.classList.add('done'),2700);},150);}
+const seen=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!phone.matches){frames.forEach((f,k)=>setTimeout(()=>develop(f),k*500));seen.disconnect();}})},{threshold:.4});
+seen.observe(track);
+const mid=new IntersectionObserver(es=>{if(!phone.matches)return;es.forEach(e=>{if(e.intersectionRatio>.6)setCur(+e.target.dataset.i);})},{root:track,threshold:[.6]});
+frames.forEach(f=>mid.observe(f));
+phone.addEventListener('change',()=>{layout();if(phone.matches)setCur(cur);else frames.forEach(f=>f.classList.remove('lit'));});
+layout();if(phone.matches)setCur(0);
+track.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault();});
+capOne.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault();});
+document.getElementById('replay').addEventListener('click',()=>{frames.forEach(f=>f.classList.remove('dev','done'));setTimeout(()=>{if(phone.matches)develop(frames[cur]);else frames.forEach((f,k)=>setTimeout(()=>develop(f),k*500));},400);});
+}
+</script>
+</body>
+</html>
