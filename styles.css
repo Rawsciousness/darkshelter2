@@ -297,3 +297,11 @@ html.menu-open .book-bar{display:none}
 html.menu-open #header{position:fixed;top:0;left:0;right:0;z-index:90}
 .header-inner nav a:not(.btn){font:500 20px/1.3 var(--sans);min-height:58px}
 }
+/* Safelight mode trial: Negative to print only, dark theme */
+[data-theme=dark]:has(main .sl){--paper:#140c0b;--ink:#f3dcd4;--char:#e8cbc2;--muted:#b98f86;--red:#e5483c;--line:#e5483c38;--field:#e5483c0d}
+[data-theme=dark]:has(main .sl) body{background:radial-gradient(120% 60% at 50% 0%,#2a1210 0%,#140c0b 60%) fixed,#140c0b}
+[data-theme=dark]:has(main .sl) main h1,[data-theme=dark]:has(main .sl) main h2,[data-theme=dark]:has(main .sl) .price-sum strong,[data-theme=dark]:has(main .sl) .form-total strong,[data-theme=dark]:has(main .sl) .book-bar strong{text-shadow:0 0 18px #e5483c66}
+[data-theme=dark]:has(main .sl) .btn:not(.outline),[data-theme=dark]:has(main .sl) .day[aria-pressed=true],[data-theme=dark]:has(main .sl) .chip[aria-current=page]{background:#c8372d;border-color:#c8372d;color:#140c0b}
+[data-theme=dark]:has(main .sl) .day[aria-pressed=true]::after{background:#140c0b}
+[data-theme=dark]:has(main .sl) .day.available::after{background:#e5483c;box-shadow:0 0 6px #e5483c}
+[data-theme=dark]:has(main .sl) header,[data-theme=dark]:has(main .sl) .book-bar{background:#140c0b}
