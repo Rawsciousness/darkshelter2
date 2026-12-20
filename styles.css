@@ -310,3 +310,4 @@ html.menu-open #header{position:fixed;top:0;left:0;right:0;z-index:90}
 main:has(.rd) .service-row p,main:has(.rd) .section p:not(.cap):not(.eyebrow):not(.m){font-family:var(--sans)}
 @media(max-width:760px){.take-home{font-size:18px}}
 main:has(.rd) .service-row .price{font:500 14px/1.4 var(--sans);letter-spacing:0}main:has(.rd) .service-row h3{font-weight:400}@media(max-width:760px){main:has(.rd) .service-row h3{font-weight:400}}
+.dr-details .row-sub{display:inline-block;font-weight:600;margin-top:10px}.dr-details td>.row-sub:first-child{margin-top:0}
