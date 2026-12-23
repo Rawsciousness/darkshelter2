@@ -78,25 +78,61 @@ footer li a{display:inline-block;padding:3px 0}
 
 /* the day, in order */
 .day{padding-top:0}
-.daygrid{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:start}
-.dayline{list-style:none;padding:0;margin:32px 0 0}
-.dayline li{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:baseline;padding:8px 0}
-.dayline .tm{font-size:15px;line-height:1.4;color:var(--muted);font-variant-numeric:tabular-nums}
-.dayline b{font:400 21px/1.3 var(--serif);max-width:32ch}
-.learn{margin:32px 0 0;padding:0 0 0 20px}
-.learn li{padding:8px 0 8px 4px;max-width:40ch}
-.learn li::marker{color:var(--muted)}
-@media(max-width:860px){.daygrid{grid-template-columns:1fr;gap:48px}.dayline li{grid-template-columns:96px 1fr;gap:16px}}
-/* workshop details */
+/* the day: a printed programme, two rows of four on laptop */
+.dayline{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.dayline li{border-top:1px solid var(--ink);padding:16px 24px 24px}
+.dayline li:nth-child(4n+1){padding-left:0}
+.dayline li:not(:nth-child(4n+1)){border-left:1px solid var(--line)}
+.dayline .tm{display:block;font-size:15px;line-height:1.4;color:var(--muted);font-variant-numeric:tabular-nums}
+.dayline b{display:block;font:400 21px/1.3 var(--serif);margin-top:8px}
+/* what you'll learn, with the darkroom photo */
+.learnsec{padding-top:0}
+.learnrow{display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:center}
+.learnrow .neg.sheet{padding:clamp(16px,1.4vw,24px) clamp(16px,1.4vw,24px) 0;aspect-ratio:auto}
+.learnrow .neg.sheet img{aspect-ratio:1/1;height:auto}
+.learn{list-style:none;margin:32px 0 0;padding:0}
+.learn li{border-top:1px solid var(--line);padding:16px 0;max-width:44ch}
+.learn li:last-child{border-bottom:1px solid var(--line)}
+@media(max-width:860px){
+ .dayline{grid-template-columns:1fr}
+ .dayline li,.dayline li:nth-child(4n+1){display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:baseline;padding:16px 0;border-left:0;border-top:1px solid var(--line)}
+ .dayline li:first-child{border-top-color:var(--ink)}
+ .dayline li:last-child{border-bottom:1px solid var(--line)}
+ .dayline b{margin:0}
+ .learnrow{grid-template-columns:1fr;gap:48px}
+}
+@media(max-width:760px){.learnrow .neg.sheet{padding:12px 12px 0}}
+/* workshop details: one table, thin lines between rows */
 .details{display:grid;grid-template-columns:4fr 8fr;gap:64px}
 .dl{margin:0}
-.dl>div{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:16px 0}
-.dl>div+div{margin-top:8px}
+.dl>div{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:16px 0;border-top:1px solid var(--line)}
+.dl>div:last-child{border-bottom:1px solid var(--line)}
 .dl dt{font:600 15px/1.6 var(--sans);color:var(--ink);padding-top:2px}
 .dl dd{margin:0}
 .dl dd p+p{margin-top:8px}
 @media(max-width:900px){.details{grid-template-columns:1fr;gap:24px}}
-@media(max-width:560px){.dl>div{grid-template-columns:1fr;gap:8px;padding:8px 0}}
+@media(max-width:560px){.dl>div{grid-template-columns:1fr;gap:8px}}
+/* phone: glass straight after the price and Book; text before the camera photo */
+@media(max-width:860px){
+ .gg .wrap{display:flex;flex-direction:column}
+ .gg .intro,.gg .intro>div:first-child{display:contents}
+ .gg .name{order:1}
+ .gg h1{order:2;margin-bottom:24px}
+ .book-line{order:3;margin-bottom:32px}
+ .gg .frame{order:4}
+ .intro-lead{order:5;margin-top:32px}
+}
+@media(max-width:760px){.slow .txt{order:-1}}
+/* phone: price and Book stay within reach */
+.bookbar{display:none}
+@media(max-width:760px){
+ .bookbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;justify-content:space-between;gap:16px;
+  padding:12px 24px calc(12px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);
+  transform:translateY(110%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
+ .bookbar.on{transform:none;visibility:visible;transition:transform .25s ease}
+ .bookbar b{font-weight:500;font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.bookbar,.bookbar.on{transition:none}}
 .ready{text-align:center;padding-top:0}
 .ready .btns{justify-content:center;margin-top:32px}
 header{border-bottom:0}
@@ -173,10 +209,9 @@ header{border-bottom:0}
 </section>
 
 <section class="sec day">
- <div class="wrap daygrid">
-  <div>
-   <h2>The day, from light to film.</h2>
-   <ol class="dayline">
+ <div class="wrap">
+  <h2>The day, from light to film.</h2>
+  <ol class="dayline">
     <li><span class="tm">09:00</span><b>Welcome</b></li>
     <li><span class="tm">09:10</span><b>Introduction to the 4×5 camera</b></li>
     <li><span class="tm">09:30</span><b>Photography in the village</b></li>
@@ -186,7 +221,14 @@ header{border-bottom:0}
     <li><span class="tm">15:30</span><b>Workshop concludes. Your negatives dry overnight.</b></li>
     <li><span class="tm">Next day</span><b>Contact print (optional)</b></li>
    </ol>
-  </div>
+ </div>
+</section>
+
+<section class="sec learnsec">
+ <div class="wrap learnrow">
+  <figure class="print">
+   <div class="neg sheet"><img src="../img/club-darkroom-900.webp" srcset="../img/club-darkroom-560.webp 560w, ../img/club-darkroom-900.webp 900w" sizes="(max-width: 760px) 100vw, 520px" width="900" height="900" alt="People gathered around an enlarger in the darkroom" loading="lazy"><figcaption class="margin"><span class="t">Together in the darkroom.</span><span class="ph">Placeholder photograph</span></figcaption></div>
+  </figure>
   <div>
    <h2>What you'll learn</h2>
    <ul class="learn">
@@ -225,6 +267,7 @@ header{border-bottom:0}
 </section>
 
 </main>
+<div class="bookbar" id="bookbar" aria-hidden="true"><b>from €180 per person</b><a class="btn" href="../../#book/club" tabindex="-1">Book</a></div>
 <footer>
  <div class="wrap">
   <div class="cols">
@@ -252,6 +295,13 @@ const g=document.getElementById('glass');if(g){
   const e=p*p*(3-2*p);
   up.style.opacity=e;down.style.opacity=1-e;grid.style.opacity=1-e;};
  addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
-}}</script>
+}
+// Phone: show the price bar once the first Book button has scrolled away, and hide it when the last one is in view.
+const bar=document.getElementById('bookbar'),first=document.querySelector('.book-line .btn'),last=document.querySelector('.ready .btn');
+if(bar&&first&&last){const link=bar.querySelector('a');
+ const u=()=>{const show=first.getBoundingClientRect().bottom<0&&last.getBoundingClientRect().top>innerHeight;
+  bar.classList.toggle('on',show);bar.setAttribute('aria-hidden',show?'false':'true');link.tabIndex=show?0:-1;};
+ addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();}
+}</script>
 </body>
 </html>
