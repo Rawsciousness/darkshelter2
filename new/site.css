@@ -7,6 +7,9 @@
   --line:#14131224;
   --red:#a3241a;     /* safelight, used rarely */
   --frame:#0d0c0b;   /* film border */
+  --sheet:#fdfcf8;   /* white print paper */
+  --sheet-edge:#1413121a;
+  --keyline:#0d0c0b; /* thin black edge of the negative */
   --film:#1a1816;
   --edge:#d6a44a;
   --g1:#e7e3da;--g2:#cfcac0;--g3:#b1aba1;--g4:#8f8a81;--g5:#6d6962;--g6:#4b4844;--g7:#2c2a28; /* test strip greys */
@@ -19,7 +22,7 @@
 /* Safelight mode (dark) */
 :root[data-theme=dark]{
   --paper:#150c0b;--ink:#f3dcd4;--char:#e6cbc2;--muted:#b88e85;--line:#e5483c33;--red:#e5483c;
-  --frame:#000;--film:#0b0605;--edge:#e5483c;
+  --frame:#000;--film:#0b0605;--edge:#e5483c;--sheet:#2b201d;--sheet-edge:#e5483c22;--keyline:#000;
   --g1:#2a1513;--g2:#3a1b18;--g3:#52241f;--g4:#6e2f28;--g5:#8e3b31;--g6:#b5483b;--g7:#e5483c;
   color-scheme:dark;
 }
@@ -83,9 +86,9 @@ nav.main a.btn{padding:10px 18px;min-height:42px;font-size:14.5px}
 
 /* Prints: square, uncropped, black film border, darkroom note */
 .print{margin:0}
-.print .neg{background:var(--frame);padding:clamp(7px,1.1vw,12px);aspect-ratio:1/1}
+.print .neg{background:var(--sheet);padding:clamp(10px,1.5vw,18px);aspect-ratio:1/1;box-shadow:0 0 0 1px var(--sheet-edge),0 1px 3px #0000000f}
 .print .neg.band{aspect-ratio:auto}
-.print img{width:100%;height:100%;object-fit:cover}
+.print img{width:100%;height:100%;object-fit:cover;box-shadow:0 0 0 1.5px var(--keyline)}
 .print figcaption{margin-top:10px}
 .develop img{filter:grayscale(1) brightness(1.9) contrast(.25);opacity:.12;transition:filter 2.8s ease-out,opacity 2.8s ease-out}
 .develop.on img{filter:grayscale(1) contrast(1.04);opacity:1}
