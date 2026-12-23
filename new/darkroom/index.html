@@ -58,16 +58,12 @@
 .pv-slide .margin .t{font-size:19px}
 .pv-slide .margin .note{display:block;font-size:11.5px}
 .pv-slide .c-full{display:inline!important}.pv-slide .c-short{display:none!important}
-.pv-end{align-items:center;text-align:center;gap:14px}
-.pv-end p{font:400 24px/1.3 var(--serif)}
-.pv-end span{font:400 13px/1.4 var(--mono);color:var(--muted)}
 html.pv-open,html.pv-open body{overflow:hidden}
 
 
 .essay .neg{position:relative}
-.open-ic,.tap-hint{display:none}
+.open-ic{display:none}
 @media(max-width:760px) and (hover:none),(max-width:760px) and (pointer:coarse){
- .tap-hint{display:block;margin-top:10px;font:400 13px/1.4 var(--mono);color:var(--muted)}
  .essay-i{cursor:pointer;-webkit-tap-highlight-color:transparent}
  .essay-i .neg{transition:transform .15s}
  .essay-i:active .neg{transform:scale(.97)}
@@ -171,14 +167,13 @@ html.pv-open,html.pv-open body{overflow:hidden}
  <div class="wrap">
   <h2>An afternoon in the darkroom</h2>
   <p class="lead" style="margin-top:14px">The process, in six steps.</p>
-  <p class="tap-hint">Tap a photo to see it larger.</p>
   <div class="essay" id="essay">
    <figure class="print essay-i"><div class="neg sheet develop"><span class="open-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span><img src="../../workshop.webp" alt="Choosing a negative on the light table." loading="lazy" style="object-position:30% 50%"><figcaption class="margin"><span class="n">01</span><span class="t"><span class="c-full">Choosing a negative on the light table.</span><span class="c-short">Choosing a negative</span></span><span class="note">f/8 · 10 s · sample</span></figcaption></div></figure>
-   <figure class="print essay-i"><div class="neg sheet develop"><span class="open-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span><img src="../../workshop.webp" alt="Focusing the image under the enlarger." loading="lazy" style="object-position:70% 40%"><figcaption class="margin"><span class="n">02</span><span class="t"><span class="c-full">Focusing the image under the enlarger.</span><span class="c-short">Focusing under the enlarger</span></span><span class="note">f/5.6 · focus · sample</span></figcaption></div></figure>
-   <figure class="print essay-i"><div class="neg sheet develop"><span class="open-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span><img src="../../darkroom.webp" alt="The test strip: finding the right exposure." loading="lazy" style="object-position:50% 30%"><figcaption class="margin"><span class="n">03</span><span class="t"><span class="c-full">The test strip: finding the right exposure.</span><span class="c-short">The test strip</span></span><span class="note">grade 2 · 3 s steps · sample</span></figcaption></div></figure>
-   <figure class="print essay-i"><div class="neg sheet develop"><span class="open-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span><img src="../../darkroom.webp" alt="Exposing the paper." loading="lazy" style="object-position:20% 60%"><figcaption class="margin"><span class="n">04</span><span class="t"><span class="c-full">Exposing the paper.</span><span class="c-short">Exposing the paper</span></span><span class="note">f/8 · 12 s · grade 3 · sample</span></figcaption></div></figure>
-   <figure class="print essay-i"><div class="neg sheet develop"><span class="open-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span><img src="../../darkroom.webp" alt="The image appears in the developer." loading="lazy" style="object-position:45% 75%"><figcaption class="margin"><span class="n">05</span><span class="t"><span class="c-full">The image appears in the developer.</span><span class="c-short">The image appears</span></span><span class="note">developer · 90 s · sample</span></figcaption></div></figure>
-   <figure class="print essay-i"><div class="neg sheet develop"><span class="open-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span><img src="../../village.webp" alt="Prints drying, ready to take home." loading="lazy" style="object-position:50% 50%"><figcaption class="margin"><span class="n">06</span><span class="t"><span class="c-full">Prints drying, ready to take home.</span><span class="c-short">Prints drying</span></span><span class="note">fibre paper · air dried · sample</span></figcaption></div></figure>
+   <figure class="print essay-i"><div class="neg sheet develop"><img src="../../workshop.webp" alt="Focusing the image under the enlarger." loading="lazy" style="object-position:70% 40%"><figcaption class="margin"><span class="n">02</span><span class="t"><span class="c-full">Focusing the image under the enlarger.</span><span class="c-short">Focusing under the enlarger</span></span><span class="note">f/5.6 · focus · sample</span></figcaption></div></figure>
+   <figure class="print essay-i"><div class="neg sheet develop"><img src="../../darkroom.webp" alt="The test strip: finding the right exposure." loading="lazy" style="object-position:50% 30%"><figcaption class="margin"><span class="n">03</span><span class="t"><span class="c-full">The test strip: finding the right exposure.</span><span class="c-short">The test strip</span></span><span class="note">grade 2 · 3 s steps · sample</span></figcaption></div></figure>
+   <figure class="print essay-i"><div class="neg sheet develop"><img src="../../darkroom.webp" alt="Exposing the paper." loading="lazy" style="object-position:20% 60%"><figcaption class="margin"><span class="n">04</span><span class="t"><span class="c-full">Exposing the paper.</span><span class="c-short">Exposing the paper</span></span><span class="note">f/8 · 12 s · grade 3 · sample</span></figcaption></div></figure>
+   <figure class="print essay-i"><div class="neg sheet develop"><img src="../../darkroom.webp" alt="The image appears in the developer." loading="lazy" style="object-position:45% 75%"><figcaption class="margin"><span class="n">05</span><span class="t"><span class="c-full">The image appears in the developer.</span><span class="c-short">The image appears</span></span><span class="note">developer · 90 s · sample</span></figcaption></div></figure>
+   <figure class="print essay-i"><div class="neg sheet develop"><img src="../../village.webp" alt="Prints drying, ready to take home." loading="lazy" style="object-position:50% 50%"><figcaption class="margin"><span class="n">06</span><span class="t"><span class="c-full">Prints drying, ready to take home.</span><span class="c-short">Prints drying</span></span><span class="note">fibre paper · air dried · sample</span></figcaption></div></figure>
   </div>
   <p class="steps-note">You'll be guided throughout. No darkroom experience needed.</p>
  </div>
@@ -237,7 +232,7 @@ html.pv-open,html.pv-open body{overflow:hidden}
 <script>{
 const items=[...document.querySelectorAll('.essay-i')],pv=document.getElementById('pv'),track=document.getElementById('pv-track'),count=document.getElementById('pv-count'),root=document.documentElement;
 const touch=()=>matchMedia('(max-width:760px)').matches&&matchMedia('(hover:none),(pointer:coarse)').matches;
-track.innerHTML=items.map(f=>{const n=f.querySelector('.neg').cloneNode(true);n.classList.remove('develop','on');const ic=n.querySelector('.open-ic');if(ic)ic.remove();n.querySelector('img').removeAttribute('loading');return '<div class="pv-slide"><div class="print">'+n.outerHTML+'</div></div>'}).join('')+'<div class="pv-slide pv-end"><p>Workshop details</p><span>Keep going ↓</span></div>';
+track.innerHTML=items.map(f=>{const n=f.querySelector('.neg').cloneNode(true);n.classList.remove('develop','on');const ic=n.querySelector('.open-ic');if(ic)ic.remove();n.querySelector('img').removeAttribute('loading');return '<div class="pv-slide"><div class="print">'+n.outerHTML+'</div></div>'}).join('');
 const slides=[...track.children];let open=false,leaving=false,y=0;
 const upd=()=>{const i=Math.round(track.scrollTop/Math.max(1,track.clientHeight));count.textContent=Math.min(i+1,items.length)+' / '+items.length;};
 const show=i=>{y=scrollY;open=true;leaving=false;pv.hidden=false;root.classList.add('pv-open');track.style.scrollSnapType='none';track.scrollTop=i*track.clientHeight;requestAnimationFrame(()=>{track.style.scrollSnapType='';upd();});pv.focus();history.pushState({pv:1},'');};
@@ -246,7 +241,11 @@ const place=toDetails=>{if(toDetails)document.getElementById('details').scrollIn
 const hide=(fromPop,toDetails)=>{if(!open)return;open=false;pv.hidden=true;root.classList.remove('pv-open');place(toDetails);
   if(!fromPop&&history.state&&history.state.pv){history.back();setTimeout(()=>place(toDetails),60);}};
 items.forEach((f,i)=>f.addEventListener('click',()=>{if(touch())show(i)}));
-track.addEventListener('scroll',()=>{upd();if(open&&!leaving&&track.scrollTop>=(slides.length-1)*track.clientHeight-4){leaving=true;setTimeout(()=>hide(false,true),180);}},{passive:true});
+track.addEventListener('scroll',upd,{passive:true});
+let ty=null,atEnd=false;
+track.addEventListener('touchstart',e=>{ty=e.touches[0].clientY;atEnd=track.scrollTop>=track.scrollHeight-track.clientHeight-2;},{passive:true});
+track.addEventListener('touchend',e=>{if(ty===null)return;const dy=ty-e.changedTouches[0].clientY;ty=null;if(open&&atEnd&&dy>40&&!leaving){leaving=true;hide(false,true);}},{passive:true});
+track.addEventListener('wheel',e=>{if(open&&!leaving&&e.deltaY>30&&track.scrollTop>=track.scrollHeight-track.clientHeight-2){leaving=true;hide(false,true);}},{passive:true});
 document.getElementById('pv-close').addEventListener('click',()=>hide(false,false));
 addEventListener('keydown',e=>{if(e.key==='Escape')hide(false,false)});
 addEventListener('popstate',()=>{if(open)hide(true,leaving);});
