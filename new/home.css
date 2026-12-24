@@ -1,7 +1,6 @@
 /* Home page */
 .open{padding:28px 0 0}
-.open .band{background:var(--sheet);padding:clamp(12px,1.6vw,20px);box-shadow:0 0 0 1px var(--sheet-edge),0 1px 3px #0000000f}
-.open .band img{box-shadow:0 0 0 1.5px var(--keyline)}
+.open .band{background:var(--sheet);padding:clamp(12px,1.6vw,20px)}
 .open .band img{aspect-ratio:3/1;object-fit:cover;object-position:50% 58%}
 .open .row{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:end;padding:36px 0 8px}
 .open h1{max-width:15ch;margin-top:12px}
