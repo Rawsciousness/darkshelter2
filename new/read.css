@@ -1,0 +1,64 @@
+/* Reading pages (Journal, its notes, Terms, Refunds & cancellations, Privacy), 24 Dec 2026.
+   Same rules as Club F/65 and Visit: one type scale (15 · 17 · 21 · 26 · 33 · 41 · 52 px), two typefaces,
+   spacing in steps of 8, no all-caps labels, no numbers or dot strings as decoration, thin lines, no boxes. */
+body{font-size:17px}
+h1{font-size:clamp(33px,4vw,52px);line-height:1.05}
+.lead{font-size:21px;line-height:1.5;max-width:40ch}
+.testbar,.offer{font-size:15px}
+.tool,.menu-btn{font-size:15px}
+nav.main a.btn,.btn{font-size:15px}
+nav.main a[aria-current=true]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+@media(max-width:380px){.logo{font-size:17px}}
+@media(max-width:760px){.wrap{padding:0 24px}.lead{font-size:17px}}
+.offer{border-bottom:0}
+header{border-bottom:0}
+
+.rd{padding:clamp(32px,4vw,64px) 0 clamp(64px,7vw,96px)}
+.rd-name{font:500 17px/1.4 var(--sans);color:var(--muted);margin-bottom:16px}
+.rd h1{max-width:20ch}
+.rd .lead{margin-top:24px;max-width:44ch}
+
+/* one reading column, about 64 characters wide */
+.body{margin-top:48px;padding-top:32px;border-top:1px solid var(--ink);max-width:680px}
+.body p{font-size:17px;line-height:1.7;max-width:64ch}
+.body p+p{margin-top:16px}
+.body a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.body a:hover{color:var(--red)}
+
+/* a note */
+.art h1{font-size:clamp(33px,3.6vw,41px);line-height:1.1;max-width:22ch}
+.backtop{margin-bottom:32px}
+.related{margin-top:64px;max-width:680px;border-top:1px solid var(--line)}
+.related h2{font:600 15px/1.6 var(--sans);margin:16px 0 0}
+.related ul{list-style:none;margin:8px 0 0;padding:0}
+.related li{border-bottom:1px solid var(--line)}
+.related a{display:block;padding:16px 0;font:400 21px/1.3 var(--serif);color:inherit;text-decoration:none}
+.related a:hover{color:var(--red)}
+.back{margin-top:48px}
+.back .btn{margin-top:0}
+
+/* a policy */
+.pol .body h2{font:400 26px/1.2 var(--serif);margin:48px 0 16px}
+.pol .body h2:first-child{margin-top:0}
+.updated{margin-top:48px;font-size:15px;color:var(--muted)}
+
+/* the Journal list: two columns of notes on laptop, one on phone, thin lines between */
+.notes{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:64px;border-top:1px solid var(--ink)}
+.notes li{border-bottom:1px solid var(--line)}
+.notes a{display:block;padding:24px 0;color:inherit;text-decoration:none}
+.notes .cat{display:block;font-size:15px;line-height:1.4;color:var(--muted)}
+.notes h2{font:400 26px/1.2 var(--serif);margin-top:8px;max-width:22ch}
+.notes .sub{margin-top:8px;color:var(--char);max-width:46ch}
+.notes .more{display:inline-block;margin-top:16px}
+.notes a:hover h2,.notes a:hover .more{color:var(--red)}
+
+@media(max-width:860px){
+ .notes{grid-template-columns:1fr}
+ .notes h2{font-size:21px}
+ .body{margin-top:32px;padding-top:24px}
+ .pol .body h2{font-size:21px;margin-top:32px}
+}
+@media(max-width:760px){
+ .backtop{margin-bottom:16px}
+ .backtop .more{display:inline-flex;align-items:center;min-height:44px;border-bottom:0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+}
