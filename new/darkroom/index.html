@@ -19,8 +19,9 @@
 .top h1{margin-top:12px;max-width:12ch}
 .top .lead{margin-top:20px}
 @media(max-width:760px){.top{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"head" "photo" "opts";row-gap:26px;padding-top:26px}}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.opt{border:1px solid var(--ink);padding:18px;display:flex;flex-direction:column;gap:8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.opt{padding:0 24px 0 0;display:flex;flex-direction:column;gap:8px}
+.opt+.opt{padding:0 0 0 24px;border-left:1px solid var(--line)}
 .opt h3{font-size:clamp(21px,1.8vw,24px)}
 .opt p{font-size:15.5px}
 .opt p{color:var(--char)}
@@ -29,7 +30,7 @@
 .opt .foot .btn{min-height:42px;padding:9px 16px;font-size:14.5px}
 .opt .foot b{font-size:15px;white-space:nowrap}
 .opt .foot b{font-weight:500}
-@media(max-width:760px){.opts{grid-template-columns:1fr;gap:14px}}
+@media(max-width:760px){.opts{grid-template-columns:1fr;gap:0}.opt{padding:0 0 24px}.opt+.opt{padding:24px 0 0;border-left:0;border-top:1px solid var(--line)}}
 .hire{margin-top:22px;font-size:16px}
 .story{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:center}
 .story .txt>*+*{margin-top:16px}
