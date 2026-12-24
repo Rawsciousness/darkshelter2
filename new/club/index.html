@@ -95,7 +95,7 @@ footer li a{display:inline-block;padding:3px 0}
 .learn li:last-child{border-bottom:1px solid var(--line)}
 @media(max-width:860px){
  .dayline{grid-template-columns:1fr}
- .dayline li,.dayline li:nth-child(4n+1){display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:baseline;padding:16px 0;border-left:0;border-top:1px solid var(--line)}
+ .dayline li,.dayline li:nth-child(4n+1),.dayline li:not(:nth-child(4n+1)){display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:baseline;padding:16px 0;border-left:0;border-top:1px solid var(--line)}
  .dayline li:first-child{border-top-color:var(--ink)}
  .dayline li:last-child{border-bottom:1px solid var(--line)}
  .dayline b{margin:0}
@@ -112,6 +112,48 @@ footer li a{display:inline-block;padding:3px 0}
 .dl dd p+p{margin-top:8px}
 @media(max-width:900px){.details{grid-template-columns:1fr;gap:24px}}
 @media(max-width:560px){.dl>div{grid-template-columns:1fr;gap:8px}}
+  /* workshop details = the day + what the day doesn't say */
+#details .dayline{margin-top:24px}
+.dayline .sub{display:block;font-size:15px;color:var(--muted);margin-top:8px}
+#details .dl{margin-top:48px;display:block}
+#details .dl>div{grid-template-columns:minmax(0,1fr) minmax(0,3fr)}
+@media(max-width:860px){#details .dayline li:last-child{border-bottom:0}.dayline .sub{grid-column:2}#details .dl{margin-top:32px}#details .dl>div{grid-template-columns:96px 1fr;gap:16px}.dayline .sub{margin-top:4px}}
+@media(max-width:560px){#details .dl>div{grid-template-columns:1fr;gap:8px}}
+@media(min-width:861px){.learnrow{grid-template-columns:6fr 5fr}}
+/* one section: the day, what you learn and the details together */
+.oneday{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:start}
+.od-photo{position:sticky;top:96px}
+.od-when{color:var(--muted);margin-top:8px}
+.prog{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid var(--ink)}
+.prog li{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.prog .tm{font-size:15px;line-height:1.4;color:var(--muted);font-variant-numeric:tabular-nums}
+.prog b{display:block;font:400 21px/1.3 var(--serif)}
+.prog .sub{display:block;font-size:15px;line-height:1.5;color:var(--muted);margin-top:8px;max-width:52ch}
+.prog .sub+.sub{margin-top:4px}
+.prog .inc{font:400 15px/1 var(--sans);color:var(--muted)}
+.facts{margin:48px 0 0}
+.facts>div{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:16px 0;border-top:1px solid var(--line)}
+.facts>div:last-child{border-bottom:1px solid var(--line)}
+.facts dt{font:600 15px/1.6 var(--sans);color:var(--ink);padding-top:2px}
+.facts dd{margin:0}
+.facts dd p+p{margin-top:8px}
+@media(max-width:860px){
+ .oneday{grid-template-columns:1fr;gap:48px}
+ .od-photo{position:static}
+ .oneday{display:flex;flex-direction:column;gap:0}
+ .od-main{display:contents}
+ .od-main>h2{order:1}.od-main>.prog{order:4}
+ .od-photo{order:5;margin-top:48px}
+ .facts{order:6;margin-top:48px}
+ .prog li,.facts>div{grid-template-columns:96px 1fr;gap:16px}
+}
+@media(max-width:560px){.facts>div{grid-template-columns:1fr;gap:8px}}
+@media(max-width:760px){.od-photo .neg.sheet{padding:12px 12px 0}}
+.od-photo .neg.sheet{padding:clamp(16px,1.4vw,24px) clamp(16px,1.4vw,24px) 0;aspect-ratio:auto}
+.od-photo .neg.sheet img{aspect-ratio:1/1;height:auto}
+.od-next{margin-top:24px;max-width:52ch}
+#details .prog{margin-top:32px}
+@media(max-width:860px){.od-main>.od-next{order:4}.od-main>.prog{order:3}.od-main>h2{order:1}}
 /* phone: glass straight after the price and Book; text before the camera photo */
 @media(max-width:860px){
  .gg .wrap{display:flex;flex-direction:column}
@@ -208,55 +250,47 @@ header{border-bottom:0}
  </div>
 </section>
 
-<section class="sec day">
- <div class="wrap">
-  <h2>The day, from light to film.</h2>
-  <ol class="dayline">
-    <li><span class="tm">09:00</span><b>Welcome</b></li>
-    <li><span class="tm">09:10</span><b>Introduction to the 4×5 camera</b></li>
-    <li><span class="tm">09:30</span><b>Photography in the village</b></li>
-    <li><span class="tm">13:00</span><b>Lunch in the village</b></li>
-    <li><span class="tm">14:00</span><b>Developing your film together</b></li>
-    <li><span class="tm">15:00</span><b>Coffee, tea and a local dessert</b></li>
-    <li><span class="tm">15:30</span><b>Workshop concludes. Your negatives dry overnight.</b></li>
-    <li><span class="tm">Next day</span><b>Contact print (optional)</b></li>
-   </ol>
- </div>
-</section>
 
-<section class="sec learnsec">
- <div class="wrap learnrow">
-  <figure class="print">
-   <div class="neg sheet"><img src="../img/club-darkroom-900.webp" srcset="../img/club-darkroom-560.webp 560w, ../img/club-darkroom-900.webp 900w" sizes="(max-width: 760px) 100vw, 520px" width="900" height="900" alt="People gathered around an enlarger in the darkroom" loading="lazy"><figcaption class="margin"><span class="t">Together in the darkroom.</span><span class="ph">Placeholder photograph</span></figcaption></div>
-  </figure>
-  <div>
-   <h2>What you'll learn</h2>
-   <ul class="learn">
-    <li>How a 4×5 camera works: the lens, bellows and ground glass</li>
-    <li>Composing and focusing on the ground glass under the dark cloth</li>
-    <li>Metering light and choosing the correct exposure</li>
-    <li>Loading and handling sheet film holders</li>
-    <li>Developing your own sheet film</li>
-   </ul>
-  </div>
- </div>
-</section>
+
+
+
+
+
+
+
 
 <div class="strip-div" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <section class="sec" id="details">
- <div class="wrap details">
-  <h2>Workshop details</h2>
-  <dl class="dl">
-   <div><dt>Price</dt><dd><p>1 person: €250</p><p>2 people: €360 (€180 each)</p></dd></div>
-   <div><dt>When</dt><dd><p>Every Wednesday, 09:00–15:30</p><p>We meet at Armarolla, Kalopanayiotis</p></dd></div>
-   <div><dt>Included</dt><dd><p>4×5 camera, tripod, film and chemistry</p><p>Lunch in the village</p><p>Coffee, tea and a local dessert</p></dd></div>
-   <div><dt>Afterwards</dt><dd><p>The next day we make your contact print. You’re welcome to join, at no extra cost.</p><p>Collect from Armarolla or free post in Cyprus.</p></dd></div>
-   <div><dt>Bring</dt><dd><p>Walking shoes, water and a notebook, plus a hat in summer or warm layers in winter.</p></dd></div>
-   <div><dt>Good to know</dt><dd><p>The day includes short walks around the village, carrying the camera and tripod.</p><p>If the weather is bad, we'll offer another date or a full refund.</p></dd></div>
-  </dl>
+ <div class="wrap oneday">
+  <div class="od-main">
+   <h2>Workshop details</h2>
+   <ol class="prog">
+    <li><span class="tm">09:00</span><div><b>Welcome at Armarolla</b></div></li>
+    <li><span class="tm">09:10</span><div><b>Introduction to the 4×5 camera</b></div></li>
+    <li><span class="tm">09:30</span><div><b>Photography in the village</b></div></li>
+    <li><span class="tm">13:00</span><div><b>Lunch in the village</b></div></li>
+    <li><span class="tm">14:00</span><div><b>Developing your film together</b></div></li>
+    <li><span class="tm">15:00</span><div><b>Coffee, tea and a local dessert</b></div></li>
+    <li><span class="tm">15:30</span><div><b>Workshop concludes. Your negatives dry overnight.</b></div></li>
+   </ol>
+   <p class="od-next">The following day, we'll make your contact print. You're welcome to join at no extra cost. Collect your negatives and print from Armarolla, or we post them free in Cyprus.</p>
+   <dl class="facts">
+    <div><dt>Price</dt><dd><p>1 person: €250</p><p>2 people: €360 (€180 each)</p></dd></div>
+    <div><dt>Included</dt><dd><p>The 4×5 camera, tripod, film and chemistry, lunch, coffee and dessert.</p></dd></div>
+    <div><dt>Bring</dt><dd><p>Walking shoes, water and a notebook, plus a hat in summer or warm layers in winter.</p></dd></div>
+    <div><dt>Good to know</dt><dd><p>The day includes short walks around the village, carrying the camera and tripod. If the weather is bad, we'll offer another date or a full refund.</p></dd></div>
+   </dl>
+  </div>
+  <div class="od-photo">
+   <figure class="print">
+   <div class="neg sheet"><img src="../img/club-darkroom-900.webp" srcset="../img/club-darkroom-560.webp 560w, ../img/club-darkroom-900.webp 900w" sizes="(max-width: 760px) 100vw, 520px" width="900" height="900" alt="People gathered around an enlarger in the darkroom" loading="lazy"><figcaption class="margin"><span class="t">Together in the darkroom.</span><span class="ph">Placeholder photograph</span></figcaption></div>
+  </figure>
+  </div>
  </div>
 </section>
+
+
 
 <section class="sec ready">
  <div class="wrap">
