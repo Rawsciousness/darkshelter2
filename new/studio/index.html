@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Studio · DARKSHELTER</title>
+<meta name="description" content="DARKSHELTER grew out of Armarolla in Kalopanayiotis: a small darkroom in the Marathasa valley, Cyprus, and a place to discover film and make photographs by hand.">
+<link rel="icon" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=20261224f">
+<script>try{var t=localStorage.getItem('ds-new-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<style>
+/* Studio, 24 Dec 2026. Same rules as the other new pages:
+   one type scale (15 · 17 · 21 · 26 · 33 · 41 · 52 px), two typefaces, spacing in steps of 8,
+   no all-caps labels, thin lines between rows, no boxes, no buttons in the list. No special moment. */
+body{font-size:17px}
+h1{font-size:clamp(33px,4vw,52px);line-height:1.05}
+h2{font-size:clamp(26px,3vw,41px);line-height:1.1}
+.lead{font-size:21px;line-height:1.5;max-width:40ch}
+.testbar,.offer{font-size:15px}
+.tool,.menu-btn{font-size:15px}
+nav.main a.btn,.btn{font-size:15px}
+@media(max-width:380px){.logo{font-size:17px}}
+@media(max-width:760px){.wrap{padding:0 24px}}
+.offer{border-bottom:0}
+header{border-bottom:0}
+.sec{padding:clamp(64px,7vw,96px) 0}
+.sec+.sec{padding-top:0}
+
+/* text beside a photo on laptop, one column on phone */
+.pair{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:center}
+.pair.flip{grid-template-columns:5fr 7fr}
+.pair.flip .print{order:-1}
+.name{font:500 17px/1.4 var(--sans);color:var(--muted);margin-bottom:16px}
+.open{padding-top:clamp(32px,4vw,64px)}
+.open h1{max-width:18ch}
+.open .lead{margin-top:24px;max-width:44ch}
+.txt>p+p{margin-top:16px}
+.txt>p{max-width:56ch}
+.txt .more{display:inline-block;margin-top:24px}
+.print .neg.sheet{padding:clamp(16px,1.4vw,24px) clamp(16px,1.4vw,24px) 0;aspect-ratio:auto}
+.print .neg.sheet img{aspect-ratio:1/1;height:auto}
+.print .margin{margin-top:0}
+.margin{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:16px 2px 16px}
+.margin .ph{font-size:15px;color:var(--muted)}
+
+/* the statement */
+.statement{max-width:24ch;font:400 clamp(26px,3vw,41px)/1.2 var(--serif)}
+.statement+p{margin-top:24px;max-width:52ch;font-size:21px;line-height:1.5}
+
+/* three ways: three quiet rows, the name is the link */
+.ways{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--ink);max-width:880px}
+.ways li{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.ways a{font:400 21px/1.3 var(--serif);color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.ways a:hover{color:var(--red)}
+.ways p{max-width:52ch}
+
+/* analogue photography in Cyprus, and the invitation */
+.comm p{max-width:56ch;margin-top:16px}
+.comm h2+p{margin-top:24px}
+.comm .invite{font:400 clamp(21px,2.3vw,26px)/1.35 var(--serif);max-width:34ch;margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.comm .mail{margin-top:24px}
+.comm .links{margin-top:8px}
+
+@media(max-width:860px){
+ .pair,.pair.flip{grid-template-columns:1fr;gap:32px}
+ .pair .print,.pair.flip .print{order:0}
+ .ways li{grid-template-columns:1fr;gap:4px}
+ .open .lead,.statement+p{font-size:17px}
+}
+@media(max-width:760px){
+ .print .neg.sheet{padding:12px 12px 0}.margin{padding:12px 0 12px}
+ .ways a{display:inline-flex;align-items:center;min-height:44px}
+ .txt .more,.comm .mail a,.comm p a{display:inline-flex;align-items:center;min-height:44px;border-bottom:0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+}
+</style>
+</head>
+<body>
+
+<div class="testbar"><b>Test version</b> of the new design, with placeholder photos. Not the live site.</div>
+<div class="offer">Opening offer: 25% off the first 10 bookings<span>, then 15% off until the end of June</span></div>
+
+<header>
+ <div class="wrap hd">
+  <a class="logo" href="../"><img src="../../favicon.svg" alt="">Darkshelter</a>
+  <nav class="main" id="nav" aria-label="Main">
+   <a href="../darkroom/">Darkroom workshops</a>
+   <a href="../club/">Club F/65</a>
+   <a href="../../#rental">Cameras</a>
+   <a href="../visit/">Visit</a>
+   <a href="./" aria-current="page">Studio</a>
+   <a href="../journal/">Journal</a>
+   <a href="../../#shelf">The Analogue Shelf</a>
+   <a class="btn" href="../../#book">Book</a>
+  </nav>
+  <div class="tools">
+   <button class="tool" type="button" aria-label="Ελληνικά (coming later)" title="Greek version comes later">ΕΛ</button>
+   <button class="tool" type="button" data-theme-btn aria-label="Safelight mode"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+   <button class="tool menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+ </div>
+</header>
+
+<main>
+
+<section class="sec open">
+ <div class="wrap pair">
+  <div class="txt">
+   <p class="name">Studio</p>
+   <h1>A small darkroom. A serious love of photography.</h1>
+   <p class="lead">DARKSHELTER grew out of Armarolla, a shop in Kalopanayiotis dedicated to local handicrafts and natural products from the land.</p>
+  </div>
+  <figure class="print">
+   <div class="neg sheet"><img src="../img/visit-village-900.webp" srcset="../img/visit-village-560.webp 560w, ../img/visit-village-900.webp 900w" sizes="(max-width: 860px) 100vw, 460px" width="900" height="900" alt="A stone house with an open wooden door and a bench outside" fetchpriority="high"><figcaption class="margin"><span class="ph">Placeholder photograph</span></figcaption></div>
+  </figure>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap pair flip">
+  <div class="txt">
+   <p>Rooted in the villages of the Marathasa valley, DARKSHELTER brings analogue photography into this landscape. It’s a place to discover film, learn through making, and experience photography at a slower pace.</p>
+   <p>Our cameras for rent are available at Armarolla, where we also meet before workshops and photographic outings. The darkroom is located in Moutoullas, where photographs come to life through traditional black-and-white printing.</p>
+   <a class="more" href="../visit/">Plan your visit</a>
+  </div>
+  <figure class="print">
+   <div class="neg sheet"><img src="../img/club-darkroom-900.webp" srcset="../img/club-darkroom-560.webp 560w, ../img/club-darkroom-900.webp 900w" sizes="(max-width: 860px) 100vw, 460px" width="900" height="900" alt="People gathered around an enlarger in the darkroom" loading="lazy"><figcaption class="margin"><span class="ph">Placeholder photograph</span></figcaption></div>
+  </figure>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap">
+  <p class="statement">Photography doesn’t end when you press the shutter.</p>
+  <p>From handling a camera and exposing film to developing negatives and making prints, experience the process from beginning to end.</p>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap">
+  <h2>Three ways to spend time here.</h2>
+  <ul class="ways">
+   <li><a href="../darkroom/">The Darkroom</a><p>Learn the craft of analog photography, from developing film to making prints by hand.</p></li>
+   <li><a href="../../#rental">Cameras</a><p>Explore the cameras available to rent at DARKSHELTER.</p></li>
+   <li><a href="../club/">Club F/65</a><p>Join a hands-on workshop and discover the world of 4×5 large-format photography.</p></li>
+  </ul>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap comm">
+  <h2>Analogue photography in Cyprus</h2>
+  <p>Three Sitting Birds never gave up on film, and much of what we do here exists because of that.</p>
+  <p class="links"><a class="more" href="../../#shelf">The Analogue Shelf</a></p>
+  <p class="links"><a class="more" href="../../#shelf/labs">Labs in Cyprus that still develop film</a></p>
+  <p class="invite">Analogue photography keeps going because people share it. If you’d like a darkroom in your own town, or want to help one grow, we’d love to hear from you.</p>
+  <p class="mail"><a class="more" href="mailto:info@darkshelter.studio">info@darkshelter.studio</a></p>
+ </div>
+</section>
+
+</main>
+<footer>
+ <div class="wrap">
+  <div class="cols">
+   <div><p class="tag">A quiet place to make photographs by hand.</p></div>
+   <div><h4>Where we meet</h4><p>Armarolla, Anefanis 1<br>Kalopanayiotis 2862, Cyprus</p></div>
+   <div><h4>Contact</h4><p>info@darkshelter.studio<br>+357 96530552<br>Tuesday to Sunday</p></div>
+   <div><h4>More</h4><ul><li><a href="../../#book/hire">Darkroom rental</a></li><li><a href="../visit/">Visit</a></li><li><a href="../terms/">Terms</a></li><li><a href="../refunds/">Refunds &amp; cancellations</a></li><li><a href="../privacy/">Privacy</a></li></ul></div>
+  </div>
+  <div class="bottom"><span>© DARKSHELTER</span><span>Every photograph here will be made on film.</span></div>
+ </div>
+</footer>
+
+<script src="../site.js?v=20261223"></script>
+</body>
+</html>
