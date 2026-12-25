@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cameras · DARKSHELTER</title>
+<meta name="description" content="Rent a film camera for the day in Kalopanayiotis, Cyprus: 35mm SLRs, medium-format twin-lens reflex cameras and a Holga, collected at Armarolla.">
+<link rel="icon" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=20261224f">
+<script>try{var t=localStorage.getItem('ds-new-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<style>
+/* Cameras, 25 Dec 2026. Same rules as the other new pages: one type scale (15 · 17 · 21 · 26 · 33 · 41 · 52 px),
+   two typefaces, spacing in steps of 8, no all-caps labels, thin lines, no boxes.
+   The cameras sit as square prints in a grid, grouped by type; tapping one opens its details under its row. */
+body{font-size:17px}
+h1{font-size:clamp(33px,4vw,52px);line-height:1.05}
+h2{font-size:26px;line-height:1.15}
+.lead{font-size:21px;line-height:1.5;max-width:40ch}
+.testbar,.offer{font-size:15px}
+.tool,.menu-btn{font-size:15px}
+nav.main a.btn,.btn{font-size:15px}
+@media(max-width:380px){.logo{font-size:17px}}
+@media(max-width:760px){.wrap{padding:0 24px}}
+.offer{border-bottom:0}
+header{border-bottom:0}
+
+/* opening */
+.open{padding:clamp(32px,4vw,64px) 0 clamp(48px,6vw,80px)}
+.pair{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:center}
+.name{font:500 17px/1.4 var(--sans);color:var(--muted);margin-bottom:16px}
+.open .lead{margin-top:24px;max-width:44ch}
+.txt>p:not(.name):not(.lead){max-width:56ch;margin-top:16px}
+.txt .meta{font-size:15px;color:var(--char)}
+.txt a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.txt a:hover{color:var(--red)}
+.print .neg.sheet,.cam .neg.sheet{display:block;background:var(--sheet);padding:clamp(12px,1.4vw,20px) clamp(12px,1.4vw,20px) 0;aspect-ratio:auto}
+.print .neg.sheet img,.cam .neg.sheet img{display:block;width:100%;aspect-ratio:1/1;height:auto;object-fit:cover}
+.margin{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:12px 2px 14px}
+.margin .ph{font-size:15px;color:var(--muted)}
+
+/* the groups and the grid of cameras */
+.group{padding:0 0 clamp(56px,6vw,80px)}
+.group h2{padding-top:16px;border-top:1px solid var(--ink)}
+.shared{padding-top:0}
+.blk{min-width:0}
+.blk.span2{grid-column:span 2}
+.blk .sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:24px}
+.blk .sub.one{grid-template-columns:1fr}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:24px;align-items:start}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cam{all:unset;box-sizing:border-box;display:block;cursor:pointer;color:inherit}
+.cam .margin{display:block}
+.cam .nm{display:block;font:400 21px/1.25 var(--serif)}
+.cam .pr{display:block;font-size:15px;color:var(--char);margin-top:2px}
+.cam:hover .nm{color:var(--red)}
+.cam:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.cam[aria-expanded=true] .neg.sheet{outline:1px solid var(--ink);outline-offset:0}
+
+/* the details, opened under the row */
+.detail{grid-column:1/-1;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:24px 0 32px}
+.dgrid{display:grid;grid-template-columns:7fr 5fr;gap:48px}
+.detail h3{font:400 clamp(26px,2.6vw,33px)/1.1 var(--serif)}
+.dlead{margin-top:12px;max-width:52ch}
+.spec{margin:16px 0 0}
+.spec>div{display:grid;grid-template-columns:160px 1fr;gap:16px;padding:8px 0;border-top:1px solid var(--line)}
+.spec>div:last-child{border-bottom:1px solid var(--line)}
+.spec dt{font:600 15px/1.6 var(--sans)}
+.spec dd{margin:0}
+.spec .sub{display:block;font-size:15px;color:var(--muted)}
+.lenses summary{cursor:pointer;list-style:none;display:inline-block;font-weight:500;border-bottom:1px solid currentColor;padding:4px 0}
+.lenses summary::-webkit-details-marker{display:none}
+.lenses summary::after{content:'+';font-weight:400;margin-left:6px;display:inline-block;text-decoration:none}
+.lenses[open] summary::after{content:'−'}
+.lenses ul{list-style:none;margin:12px 0 0;padding:0}
+.lenses li{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:8px 0;border-top:1px solid var(--line)}
+.lenses li:last-child{border-bottom:1px solid var(--line)}
+.lenses .ld{grid-column:1;font-size:15px;color:var(--muted)}
+.lenses .lp{grid-column:2;grid-row:1;font-size:15px;white-space:nowrap}
+.help{font-size:15px;color:var(--muted);margin-top:12px;max-width:44ch}
+.acts{display:flex;align-items:center;gap:24px;margin-top:24px}
+.acts .btn{margin-top:0}
+.close{all:unset;cursor:pointer;font-size:15px;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.close:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+@media(max-width:860px){
+ .pair{grid-template-columns:1fr}
+ .open .print{display:none}           /* the top photo is hidden on phone, as on the Darkroom page */
+ .open .lead{font-size:17px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .blk .sub{gap:16px;margin-top:16px}
+ .cam .nm{font-size:17px}
+ .dgrid{grid-template-columns:1fr;gap:16px}
+ .detail{padding:16px 0 24px}
+ .detail h3{font-size:21px}
+ .spec>div{grid-template-columns:96px 1fr;gap:12px}
+ .lenses summary{display:inline-flex;align-items:center;min-height:44px;padding:0;border-bottom:0;text-decoration:underline;text-underline-offset:4px}
+}
+@media(prefers-reduced-motion:no-preference){.detail:not([hidden]){animation:dopen .25s ease-out}@keyframes dopen{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+
+<div class="testbar"><b>Test version</b> of the new design, with placeholder photos. Not the live site.</div>
+<div class="offer">Opening offer: 25% off the first 10 bookings<span>, then 15% off until the end of June</span></div>
+
+<header>
+ <div class="wrap hd">
+  <a class="logo" href="../"><img src="../../favicon.svg" alt="">Darkshelter</a>
+  <nav class="main" id="nav" aria-label="Main">
+   <a href="../darkroom/">Darkroom workshops</a>
+   <a href="../club/">Club F/65</a>
+   <a href="./" aria-current="page">Cameras</a>
+   <a href="../visit/">Visit</a>
+   <a href="../studio/">Studio</a>
+   <a href="../journal/">Journal</a>
+   <a href="../../#shelf">The Analogue Shelf</a>
+   <a class="btn" href="../../#book">Book</a>
+  </nav>
+  <div class="tools">
+   <button class="tool" type="button" aria-label="Ελληνικά (coming later)" title="Greek version comes later">ΕΛ</button>
+   <button class="tool" type="button" data-theme-btn aria-label="Safelight mode"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+   <button class="tool menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+ </div>
+</header>
+
+<main>
+
+<section class="open">
+ <div class="wrap pair">
+  <div class="txt">
+   <p class="name">Cameras</p>
+   <h1>Film cameras to rent.</h1>
+   <p class="lead">Manual focus and a limited number of frames. Choose a camera for the way you want to spend the day.</p>
+   <p>One-day rental, late March to October: collect at Armarolla, Kalopanayiotis, between 08:00 and 10:00, and return between 18:30 and 20:30. Film is not included: we keep a small selection of black-and-white 35mm and 120 film there, or bring your own.</p>
+   <p>Staying longer? <a href="mailto:info@darkshelter.studio?subject=Longer%20camera%20rental">Ask us</a>. From November to March, cameras come with <a href="../darkroom/">From film to print</a>.</p>
+   <p class="meta">Black-and-white developing for film shot on our cameras: €6 per roll, push/pull €8 per roll.</p>
+   <p class="meta"><a href="../../#shelf">Need more film or a lab for your own? Visit The Analogue Shelf</a></p>
+  </div>
+  <figure class="print">
+   <div class="neg sheet"><img src="../img/cam-hero-900.webp" srcset="../img/cam-hero-480.webp 480w, ../img/cam-hero-900.webp 900w" sizes="460px" width="900" height="900" alt="Film cameras on a stone window ledge (placeholder photograph)" fetchpriority="high"><figcaption class="margin"><span>Armarolla, Kalopanayiotis</span><span class="ph">Placeholder photograph</span></figcaption></div>
+  </figure>
+ </div>
+</section>
+
+<section class="group" aria-labelledby="g-35mm">
+ <div class="wrap">
+  <h2 id="g-35mm">35mm / SLR</h2>
+  <div class="grid">
+    <button class="cam" type="button" aria-expanded="false" aria-controls="cam-zenit11-d" id="cam-zenit11">
+     <span class="neg sheet"><img src="../img/cam-zenit11-900.webp" srcset="../img/cam-zenit11-480.webp 480w, ../img/cam-zenit11-900.webp 900w" sizes="(max-width: 860px) 50vw, 280px" width="900" height="900" alt="Zenit 11 (placeholder photograph)" loading="lazy"><span class="margin"><span class="nm">Zenit 11</span><span class="pr">€10 a day</span></span></span>
+    </button>
+    <button class="cam" type="button" aria-expanded="false" aria-controls="cam-srt-super-d" id="cam-srt-super">
+     <span class="neg sheet"><img src="../img/cam-srt-super-900.webp" srcset="../img/cam-srt-super-480.webp 480w, ../img/cam-srt-super-900.webp 900w" sizes="(max-width: 860px) 50vw, 280px" width="900" height="900" alt="Minolta SRT Super (placeholder photograph)" loading="lazy"><span class="margin"><span class="nm">Minolta SRT Super</span><span class="pr">€12 a day</span></span></span>
+    </button>
+    <button class="cam" type="button" aria-expanded="false" aria-controls="cam-xd7-d" id="cam-xd7">
+     <span class="neg sheet"><img src="../img/cam-xd7-900.webp" srcset="../img/cam-xd7-480.webp 480w, ../img/cam-xd7-900.webp 900w" sizes="(max-width: 860px) 50vw, 280px" width="900" height="900" alt="Minolta XD7 (placeholder photograph)" loading="lazy"><span class="margin"><span class="nm">Minolta XD7</span><span class="pr">€17 a day</span></span></span>
+    </button>
+    <button class="cam" type="button" aria-expanded="false" aria-controls="cam-ae1p-d" id="cam-ae1p">
+     <span class="neg sheet"><img src="../img/cam-ae1p-900.webp" srcset="../img/cam-ae1p-480.webp 480w, ../img/cam-ae1p-900.webp 900w" sizes="(max-width: 860px) 50vw, 280px" width="900" height="900" alt="Canon AE-1 Program (placeholder photograph)" loading="lazy"><span class="margin"><span class="nm">Canon AE-1 Program</span><span class="pr">€17 a day</span></span></span>
+    </button>
+    <div class="detail" id="cam-zenit11-d" role="region" aria-labelledby="cam-zenit11-t" hidden>
+     <div class="dgrid">
+      <div class="dleft">
+       <h3 id="cam-zenit11-t">Zenit 11</h3>
+       <p class="dlead">A sturdy Soviet SLR with a built-in light meter. Simple, heavy and hard to break.</p>
+       <dl class="spec"><div><dt>Format</dt><dd>35mm</dd></div><div><dt>Lens included</dt><dd>Helios-44M-4 58mm f/2<span class="sub">Standard perspective</span></dd></div><div><dt>Includes</dt><dd>Strap, lens cap and a quick-start guide</dd></div><div><dt>Daily</dt><dd>€10</dd></div></dl>
+      </div>
+      <div class="dright">
+       <details class="lenses"><summary>Extra lenses for this camera (5)</summary>
+        <ul><li><span class="ln">Auto Exaktar 35mm f/2.8</span><span class="ld">wide</span><span class="lp">€4 a day</span></li><li><span class="ln">Auto Rikenon 50mm f/2.8</span><span class="ld">compact standard lens</span><span class="lp">€3 a day</span></li><li><span class="ln">Fujinon 55mm f/2.2</span><span class="ld">standard lens</span><span class="lp">€3 a day</span></li><li><span class="ln">Helios-44-2 58mm f/2</span><span class="ld">classic swirly background</span><span class="lp">€3 a day</span></li><li><span class="ln">Pentacon auto 135mm f/2.8</span><span class="ld">telephoto, portraits</span><span class="lp">€4 a day</span></li></ul>
+        <p class="help">Rented at Armarolla when you collect your camera, subject to availability. Want a particular lens? Mention it in your booking notes.</p>
+       </details>
+       <p class="acts"><a class="btn" href="../../#book/rental">Rent a camera</a><button class="close" type="button">Close</button></p>
+      </div></div>
+    </div>
+    <div class="detail" id="cam-srt-super-d" role="region" aria-labelledby="cam-srt-super-t" hidden>
+     <div class="dgrid">
+      <div class="dleft">
+       <h3 id="cam-srt-super-t">Minolta SRT Super</h3>
+       <p class="dlead">A classic all-metal Minolta with a match-needle light meter. Fully manual, and easy to learn on.</p>
+       <dl class="spec"><div><dt>Format</dt><dd>35mm</dd></div><div><dt>Lens included</dt><dd>MD Rokkor 50mm f/1.7<span class="sub">Standard perspective</span></dd></div><div><dt>Includes</dt><dd>Strap, lens cap and a quick-start guide</dd></div><div><dt>Daily</dt><dd>€12</dd></div></dl>
+      </div>
+      <div class="dright">
+       <details class="lenses"><summary>Extra lenses for this camera (3)</summary>
+        <ul><li><span class="ln">Tokina RMC 17mm f/3.5</span><span class="ld">ultra-wide</span><span class="lp">€5 a day</span></li><li><span class="ln">Minolta MD 28mm f/2.8</span><span class="ld">wide</span><span class="lp">€4 a day</span></li><li><span class="ln">Minolta MD Macro Rokkor-X 50mm f/3.5</span><span class="ld">close-ups (macro)</span><span class="lp">€5 a day</span></li></ul>
+        <p class="help">Rented at Armarolla when you collect your camera, subject to availability. Want a particular lens? Mention it in your booking notes.</p>
+       </details>
+       <p class="acts"><a class="btn" href="../../#book/rental">Rent a camera</a><button class="close" type="button">Close</button></p>
+      </div></div>
+    </div>
+    <div class="detail" id="cam-xd7-d" role="region" aria-labelledby="cam-xd7-t" hidden>
+     <div class="dgrid">
+      <div class="dleft">
+       <h3 id="cam-xd7-t">Minolta XD7</h3>
+       <p class="dlead">A refined Minolta with aperture and shutter priority, or full manual when you want it.</p>
+       <dl class="spec"><div><dt>Format</dt><dd>35mm</dd></div><div><dt>Lens included</dt><dd>MD Rokkor 50mm f/1.7<span class="sub">Standard perspective</span></dd></div><div><dt>Includes</dt><dd>Strap, lens cap and a quick-start guide</dd></div><div><dt>Daily</dt><dd>€17</dd></div></dl>
+      </div>
+      <div class="dright">
+       <details class="lenses"><summary>Extra lenses for this camera (3)</summary>
+        <ul><li><span class="ln">Tokina RMC 17mm f/3.5</span><span class="ld">ultra-wide</span><span class="lp">€5 a day</span></li><li><span class="ln">Minolta MD 28mm f/2.8</span><span class="ld">wide</span><span class="lp">€4 a day</span></li><li><span class="ln">Minolta MD Macro Rokkor-X 50mm f/3.5</span><span class="ld">close-ups (macro)</span><span class="lp">€5 a day</span></li></ul>
+        <p class="help">Rented at Armarolla when you collect your camera, subject to availability. Want a particular lens? Mention it in your booking notes.</p>
+       </details>
+       <p class="acts"><a class="btn" href="../../#book/rental">Rent a camera</a><button class="close" type="button">Close</button></p>
+      </div></div>
+    </div>
+    <div class="detail" id="cam-ae1p-d" role="region" aria-labelledby="cam-ae1p-t" hidden>
+     <div class="dgrid">
+      <div class="dleft">
+       <h3 id="cam-ae1p-t">Canon AE-1 Program</h3>
+       <p class="dlead">One of the best-loved film SLRs. Program mode sets the exposure for you, or go fully manual. Easy from the first roll.</p>
+       <dl class="spec"><div><dt>Format</dt><dd>35mm</dd></div><div><dt>Lens included</dt><dd>FD 50mm f/1.8<span class="sub">Standard perspective</span></dd></div><div><dt>Includes</dt><dd>Strap, lens cap and a quick-start guide</dd></div><div><dt>Daily</dt><dd>€17</dd></div></dl>
+      </div>
+      <div class="dright">
+       <details class="lenses"><summary>Extra lenses for this camera (5)</summary>
+        <ul><li><span class="ln">Vivitar 24mm f/2 Auto Wide-Angle</span><span class="ld">wide</span><span class="lp">€4 a day</span></li><li><span class="ln">Canon New FD 28mm f/2.8</span><span class="ld">wide</span><span class="lp">€4 a day</span></li><li><span class="ln">Canon FD 50mm f/1.4 S.S.C.</span><span class="ld">bright standard lens</span><span class="lp">€5 a day</span></li><li><span class="ln">Canon FD 100mm f/2.8</span><span class="ld">portraits</span><span class="lp">€4 a day</span></li><li><span class="ln">Canon FD 70–210mm f/4</span><span class="ld">zoom telephoto</span><span class="lp">€5 a day</span></li></ul>
+        <p class="help">Rented at Armarolla when you collect your camera, subject to availability. Want a particular lens? Mention it in your booking notes.</p>
+       </details>
+       <p class="acts"><a class="btn" href="../../#book/rental">Rent a camera</a><button class="close" type="button">Close</button></p>
+      </div></div>
+    </div>
+  </div>
+ </div>
+</section>
+<section class="group shared" aria-label="Medium format, toy and studio cameras">
+ <div class="wrap">
+  <div class="grid">
+   <div class="blk span2" role="group" aria-labelledby="g-120"><h2 id="g-120">120 / Medium format</h2><div class="sub"><button class="cam" type="button" aria-expanded="false" aria-controls="cam-yashica-lm-d" id="cam-yashica-lm">
+     <span class="neg sheet"><img src="../img/cam-yashica-lm-900.webp" srcset="../img/cam-yashica-lm-480.webp 480w, ../img/cam-yashica-lm-900.webp 900w" sizes="(max-width: 860px) 50vw, 280px" width="900" height="900" alt="Yashica LM (placeholder photograph)" loading="lazy"><span class="margin"><span class="nm">Yashica LM</span><span class="pr">€17 a day</span></span></span>
+    </button><button class="cam" type="button" aria-expanded="false" aria-controls="cam-mat124g-d" id="cam-mat124g">
+     <span class="neg sheet"><img src="../img/cam-mat124g-900.webp" srcset="../img/cam-mat124g-480.webp 480w, ../img/cam-mat124g-900.webp 900w" sizes="(max-width: 860px) 50vw, 280px" width="900" height="900" alt="Yashica Mat-124G (placeholder photograph)" loading="lazy"><span class="margin"><span class="nm">Yashica Mat-124G</span><span class="pr">€25 a day</span></span></span>
+    </button></div></div>
+   <div class="blk" role="group" aria-labelledby="g-toy"><h2 id="g-toy">Toy / Lo-Fi</h2><div class="sub one"><button class="cam" type="button" aria-expanded="false" aria-controls="cam-holga-d" id="cam-holga">
+     <span class="neg sheet"><img src="../img/cam-holga-900.webp" srcset="../img/cam-holga-480.webp 480w, ../img/cam-holga-900.webp 900w" sizes="(max-width: 860px) 50vw, 280px" width="900" height="900" alt="Holga 120N (placeholder photograph)" loading="lazy"><span class="margin"><span class="nm">Holga 120N</span><span class="pr">€8 a day</span></span></span>
+    </button></div></div>
+   <div class="blk" role="group" aria-labelledby="g-studio"><h2 id="g-studio">Studio rental</h2><div class="sub one"><button class="cam" type="button" aria-expanded="false" aria-controls="cam-hasselblad-553elx-d" id="cam-hasselblad-553elx">
+     <span class="neg sheet"><img src="../img/cam-hasselblad-553elx-900.webp" srcset="../img/cam-hasselblad-553elx-480.webp 480w, ../img/cam-hasselblad-553elx-900.webp 900w" sizes="(max-width: 860px) 50vw, 280px" width="900" height="900" alt="Hasselblad 553 ELX (placeholder photograph)" loading="lazy"><span class="margin"><span class="nm">Hasselblad 553 ELX</span><span class="pr">From €135 for 3 days</span></span></span>
+    </button></div></div>
+   <div class="detail" id="cam-yashica-lm-d" role="region" aria-labelledby="cam-yashica-lm-t" hidden>
+     <div class="dgrid">
+      <div class="dleft">
+       <h3 id="cam-yashica-lm-t">Yashica LM</h3>
+       <p class="dlead">A twin-lens reflex with a fixed 80mm lens. Look down into the finder for twelve square frames per roll.</p>
+       <dl class="spec"><div><dt>Format</dt><dd>120</dd></div><div><dt>Fixed lens</dt><dd>80mm f/3.5<span class="sub">Standard perspective</span></dd></div><div><dt>Includes</dt><dd>Strap, lens cap and a quick-start guide</dd></div><div><dt>Daily</dt><dd>€17</dd></div></dl>
+      </div>
+      <div class="dright">
+       <p class="acts"><a class="btn" href="../../#book/rental">Rent a camera</a><button class="close" type="button">Close</button></p>
+      </div></div>
+    </div>
+   <div class="detail" id="cam-mat124g-d" role="region" aria-labelledby="cam-mat124g-t" hidden>
+     <div class="dgrid">
+      <div class="dleft">
+       <h3 id="cam-mat124g-t">Yashica Mat-124G</h3>
+       <p class="dlead">A twin-lens reflex with a fixed 80mm lens and a built-in light meter. Twelve square frames per roll.</p>
+       <dl class="spec"><div><dt>Format</dt><dd>120</dd></div><div><dt>Fixed lens</dt><dd>80mm f/3.5<span class="sub">Standard perspective</span></dd></div><div><dt>Includes</dt><dd>Strap, lens cap and a quick-start guide</dd></div><div><dt>Daily</dt><dd>€25</dd></div></dl>
+      </div>
+      <div class="dright">
+       <p class="acts"><a class="btn" href="../../#book/rental">Rent a camera</a><button class="close" type="button">Close</button></p>
+      </div></div>
+    </div>
+   <div class="detail" id="cam-holga-d" role="region" aria-labelledby="cam-holga-t" hidden>
+     <div class="dgrid">
+      <div class="dleft">
+       <h3 id="cam-holga-t">Holga 120N</h3>
+       <p class="dlead">A plastic lens, light leaks and dreamy vignettes. Square frames on 120 film, and every roll a small surprise.</p>
+       <dl class="spec"><div><dt>Format</dt><dd>120, Toy / Lo-Fi</dd></div><div><dt>Fixed lens</dt><dd>60mm f/8<span class="sub">Standard perspective</span></dd></div><div><dt>Includes</dt><dd>Strap, lens cap and a quick-start guide</dd></div><div><dt>Daily</dt><dd>€8</dd></div><div><dt>Availability</dt><dd>2 available</dd></div></dl>
+      </div>
+      <div class="dright">
+       <p class="acts"><a class="btn" href="../../#book/rental">Rent a camera</a><button class="close" type="button">Close</button></p>
+      </div></div>
+    </div>
+   <div class="detail" id="cam-hasselblad-553elx-d" role="region" aria-labelledby="cam-hasselblad-553elx-t" hidden>
+     <div class="dgrid">
+      <div class="dleft">
+       <h3 id="cam-hasselblad-553elx-t">Hasselblad 553 ELX</h3>
+       <p class="dlead">A motor-driven 6×6 medium-format camera, available to photography studios for longer productions.</p>
+       <dl class="spec"><div><dt>For</dt><dd>Local photography studios only</dd></div><div><dt>Includes</dt><dd>One film back and a 150mm lens</dd></div><div><dt>Price</dt><dd>From €135 for 3 days, extra days €35</dd></div><div><dt>Delivery and collection</dt><dd>From €60, or collect it free in Kalopanayiotis</dd></div></dl>
+      </div>
+      <div class="dright">
+       <p class="acts"><a class="btn" href="mailto:info@darkshelter.studio?subject=Hasselblad%20553%20ELX%20rental">Enquire about rental</a><button class="close" type="button">Close</button></p>
+       <p class="help">We reply within 1–2 working days.</p>
+      </div></div>
+    </div>
+  </div>
+ </div>
+</section>
+
+</main>
+<footer>
+ <div class="wrap">
+  <div class="cols">
+   <div><p class="tag">A quiet place to make photographs by hand.</p></div>
+   <div><h4>Where we meet</h4><p>Armarolla, Anefanis 1<br>Kalopanayiotis 2862, Cyprus</p></div>
+   <div><h4>Contact</h4><p>info@darkshelter.studio<br>+357 96530552<br>Tuesday to Sunday</p></div>
+   <div><h4>More</h4><ul><li><a href="../../#book/hire">Darkroom rental</a></li><li><a href="../visit/">Visit</a></li><li><a href="../terms/">Terms</a></li><li><a href="../refunds/">Refunds &amp; cancellations</a></li><li><a href="../privacy/">Privacy</a></li></ul></div>
+  </div>
+  <div class="bottom"><span>© DARKSHELTER</span><span>Every photograph here will be made on film.</span></div>
+ </div>
+</footer>
+
+<script src="../site.js?v=20261223"></script>
+<script>
+/* one camera open at a time; its details sit under the row it belongs to */
+(()=>{const grids=[...document.querySelectorAll('.group .grid')];
+const layout=g=>{const kids=[...g.children].filter(k=>!k.classList.contains('detail'));kids.forEach((k,i)=>k.style.order=i*2);
+ [...g.children].filter(k=>k.classList.contains('detail')).forEach(d=>d.style.order=9999);
+ const o=g.querySelector('.cam[aria-expanded="true"]');if(!o)return;
+ const blk=kids.find(k=>k===o||k.contains(o)),top=blk.offsetTop;let end=kids.indexOf(blk);
+ kids.forEach((k,i)=>{if(i>end&&Math.abs(k.offsetTop-top)<2)end=i;});
+ document.getElementById(o.getAttribute('aria-controls')).style.order=end*2+1;};
+const panelOf=c=>document.getElementById(c.getAttribute('aria-controls'));
+const shut=c=>{c.setAttribute('aria-expanded','false');panelOf(c).hidden=true;};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reveal=(c,d)=>{const hd=document.querySelector('header'),top=hd&&getComputedStyle(hd).position==='sticky'?hd.getBoundingClientRect().bottom:0;
+ const r=c.getBoundingClientRect(),dr=d.getBoundingClientRect();let y=0;
+ if(dr.bottom>innerHeight)y=Math.min(r.top-top-16,dr.bottom-innerHeight+16);else if(r.top<top)y=r.top-top-16;
+ if(Math.abs(y)>4)scrollBy({top:y,behavior:reduce?'auto':'smooth'});};
+document.addEventListener('click',e=>{const c=e.target.closest('.cam'),x=e.target.closest('.detail .close');
+ if(c){const was=c.getAttribute('aria-expanded')==='true';document.querySelectorAll('.cam[aria-expanded="true"]').forEach(shut);
+  if(!was){c.setAttribute('aria-expanded','true');const d=panelOf(c);d.hidden=false;grids.forEach(layout);reveal(c,d);}else grids.forEach(layout);}
+ else if(x){const d=x.closest('.detail'),cam=document.querySelector('[aria-controls="'+d.id+'"]');shut(cam);grids.forEach(layout);cam.focus();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.querySelector('.cam[aria-expanded="true"]');if(o){shut(o);grids.forEach(layout);o.focus();}}});
+addEventListener('resize',()=>grids.forEach(layout));grids.forEach(layout);})();
+</script>
+</body>
+</html>
