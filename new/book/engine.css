@@ -1,0 +1,403 @@
+/* Booking engine rules, carried over unchanged from the current site (styles.css),
+   limited to the booking pages. The new look is in booking.css, loaded after this file. */
+body.modal-open{overflow:hidden}
+:where(#main-content,#modal,#toast) a{color:inherit;text-underline-offset:4px}
+:where(#main-content,#modal,#toast) button,
+:where(#main-content,#modal,#toast) input,
+:where(#main-content,#modal,#toast) select,
+:where(#main-content,#modal,#toast) textarea{font:inherit}
+:where(#main-content,#modal,#toast) button,
+:where(#main-content,#modal,#toast) a,
+:where(#main-content,#modal,#toast) input,
+:where(#main-content,#modal,#toast) select,
+:where(#main-content,#modal,#toast) textarea{touch-action:manipulation}
+:where(#main-content,#modal,#toast) button{cursor:pointer}
+:where(#main-content,#modal,#toast) button:disabled{cursor:not-allowed;opacity:.48}
+:where(#main-content,#modal,#toast) a,
+:where(#main-content,#modal,#toast) button{-webkit-tap-highlight-color:transparent}
+:where(#main-content,#modal,#toast) button:focus-visible,
+:where(#main-content,#modal,#toast) a:focus-visible,
+:where(#main-content,#modal,#toast) input:focus-visible,
+:where(#main-content,#modal,#toast) select:focus-visible,
+:where(#main-content,#modal,#toast) textarea:focus-visible,
+:where(#main-content,#modal,#toast) summary:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+:where(#main-content,#modal,#toast) h1,
+:where(#main-content,#modal,#toast) h2,
+:where(#main-content,#modal,#toast) h3{font-family:var(--serif);font-weight:300;line-height:1.08;letter-spacing:-.025em;margin:0}
+:where(#main-content,#modal,#toast) h1{font-size:clamp(44px,5.8vw,88px);text-wrap:balance}
+:where(#main-content,#modal,#toast) h2{font-size:clamp(30px,3.4vw,48px);text-wrap:balance}
+:where(#main-content,#modal,#toast) h3{font-size:26px;font-weight:400}
+:where(#main-content,#modal,#toast) p{font-family:var(--serif);font-size:19px;line-height:1.65;margin:0 0 1em;max-width:62ch;color:var(--char)}
+:where(#main-content,#modal,#toast) p:last-child{margin-bottom:0}
+:where(#main-content,#modal,#toast) img{max-width:100%;display:block}
+:where(#main-content,#modal,#toast) .wrap{max-width:1424px;margin:0 auto;padding-inline:clamp(20px,4vw,56px)}
+:where(#main-content,#modal,#toast) .m,
+:where(#main-content,#modal,#toast) .eyebrow,
+:where(#main-content,#modal,#toast) .cap{font:400 12px/1.65 var(--mono);color:var(--muted)}
+:where(#main-content,#modal,#toast) .eyebrow{letter-spacing:.07em;margin-bottom:16px}
+:where(#main-content,#modal,#toast) .cap{margin-top:10px}
+:where(#main-content,#modal,#toast) .meta{font:400 14px/1.6 var(--sans);color:var(--muted)}
+:where(#main-content,#modal,#toast) .lead{font-size:21px;max-width:48ch;margin-top:24px}
+:where(#main-content,#modal,#toast) .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,2.5vw,36px)}
+:where(#main-content,#modal,#toast) .grid>*{min-width:0}
+:where(#main-content,#modal,#toast) .space-top{margin-top:28px}
+:where(#main-content,#modal,#toast) .space-bottom{margin-bottom:28px}
+:where(#main-content,#modal,#toast) .section{padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--line)}
+:where(#main-content,#modal,#toast) .page-head{padding:36px 0 42px}
+:where(#main-content,#modal,#toast) .page-head h1{max-width:20ch}
+:where(#main-content,#modal,#toast) .page-head .lead{max-width:54ch}
+:where(#main-content,#modal,#toast) .page-head+.section{padding-top:40px}
+:where(#main-content,#modal,#toast) .icon-btn{height:44px;min-width:44px;border:0;background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+:where(#main-content,#modal,#toast) .icon-btn:hover{background:var(--field)}
+:where(#main-content,#modal,#toast) .icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+:where(#main-content,#modal,#toast) .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:11px 21px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:500 14px/1.4 var(--sans);text-align:center;text-decoration:none;border-radius:2px;transition:background .18s,color .18s}
+:where(#main-content,#modal,#toast) .btn:hover{background:transparent;color:var(--ink)}
+:where(#main-content,#modal,#toast) .btn.outline{background:transparent;color:var(--ink)}
+:where(#main-content,#modal,#toast) .btn.outline:hover{background:var(--ink);color:var(--paper)}
+:where(#main-content,#modal,#toast) .btn.small{min-height:42px;padding:9px 16px}
+:where(#main-content,#modal,#toast) .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+:where(#main-content,#modal,#toast) .text-link{font-size:14px;background:transparent;border:0;padding:10px 0;text-decoration:underline;color:var(--ink)}
+:where(#main-content,#modal,#toast) .photo{position:relative;margin:0;background:#2d2c29;overflow:hidden;isolation:isolate}
+:where(#main-content,#modal,#toast) .photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:inherit;transition:transform .5s;filter:grayscale(1)}
+:where(#main-content,#modal,#toast) .photo.color img{filter:none}
+:where(#main-content,#modal,#toast) .photo[data-zoom]{cursor:zoom-in}
+:where(#main-content,#modal,#toast) .photo[data-zoom]:hover img{transform:scale(1.025)}
+:where(#main-content,#modal,#toast) .photo::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px #fff1;pointer-events:none}
+:where(#main-content,#modal,#toast) table{width:100%;border-collapse:collapse;font:400 14px/1.6 var(--sans)}
+:where(#main-content,#modal,#toast) th,
+:where(#main-content,#modal,#toast) td{text-align:left;padding:14px 8px;border-top:1px solid var(--line);vertical-align:top}
+:where(#main-content,#modal,#toast) th{font-weight:500;color:var(--muted)}
+:where(#main-content,#modal,#toast) td:last-child,
+:where(#main-content,#modal,#toast) th:last-child{text-align:right}
+:where(#main-content,#modal,#toast) table caption{text-align:left;margin-bottom:16px;font:400 12px/1.5 var(--mono);color:var(--muted)}
+:where(#main-content,#modal,#toast) .notice{padding:16px 18px;border-left:2px solid var(--red);background:var(--field);font:400 14px/1.65 var(--sans);color:var(--char)}
+:where(#main-content,#modal,#toast) .notice p{font:inherit}
+:where(#main-content,#modal,#toast) .chip-row{display:flex;flex-wrap:wrap;gap:8px}
+:where(#main-content,#modal,#toast) .chip{min-height:44px;padding:10px 16px;border:1px solid var(--line);background:transparent;color:var(--ink);font:400 13px/1.4 var(--mono);border-radius:2px}
+:where(#main-content,#modal,#toast) .chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+:where(#main-content,#modal,#toast) .empty{padding:36px 0}
+:where(#main-content,#modal,#toast) .empty h3{margin-bottom:12px}
+:where(#main-content,#modal,#toast) .empty p{font:400 16px/1.6 var(--sans)}
+:where(#main-content,#modal,#toast) .article{max-width:760px;margin:0 auto;padding-inline:20px}
+:where(#main-content,#modal,#toast) .article p{font-size:20px;max-width:none}
+:where(#main-content,#modal,#toast) .article h2{font-size:32px;margin-top:36px;margin-bottom:18px}
+:where(#main-content,#modal,#toast) .article .photo{margin:32px 0}
+:where(#main-content,#modal,#toast) form{display:grid;gap:18px;max-width:680px}
+:where(#main-content,#modal,#toast) .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+:where(#main-content,#modal,#toast) .form-grid>.full{grid-column:1/-1}
+:where(#main-content,#modal,#toast) label{display:grid;gap:7px;font-size:14px;color:var(--char)}
+:where(#main-content,#modal,#toast) input,
+:where(#main-content,#modal,#toast) select,
+:where(#main-content,#modal,#toast) textarea{width:100%;min-width:0;min-height:48px;padding:12px;border:1px solid var(--line);border-radius:3px;background:var(--field);color:var(--ink);font-size:16px;line-height:1.4}
+:where(#main-content,#modal,#toast) textarea{min-height:110px;resize:vertical}
+:where(#main-content,#modal,#toast) input:focus,
+:where(#main-content,#modal,#toast) select:focus,
+:where(#main-content,#modal,#toast) textarea:focus{border-color:var(--ink);outline:1px solid var(--ink);outline-offset:0}
+:where(#main-content,#modal,#toast) input[type=checkbox]{width:18px;min-height:18px;height:18px;margin:3px 0 0;accent-color:var(--red)}
+:where(#main-content,#modal,#toast) input[type=date]{appearance:none;-webkit-appearance:none;min-height:48px}
+:where(#main-content,#modal,#toast) select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23757570' stroke-width='1.5'%3E%3Cpath d='m3 5 4 4 4-4'/%3E%3C/svg%3E");background-position:right 12px center;background-repeat:no-repeat;padding-right:36px}
+:where(#main-content,#modal,#toast) select option{background:var(--paper);color:var(--ink)}
+:where(#main-content,#modal,#toast) .checkbox-label{display:flex;align-items:flex-start;gap:12px;font-size:14px;line-height:1.6}
+:where(#main-content,#modal,#toast) .help{font:400 13px/1.6 var(--sans);color:var(--muted)}
+:where(#main-content,#modal,#toast) .form-status{font:400 14px/1.6 var(--sans);margin:0}
+:where(#main-content,#modal,#toast) .form-status:not(:empty){padding:12px;border-left:2px solid var(--red);background:var(--field)}
+:where(#main-content,#modal,#toast) .form-total{padding:18px 0;border-block:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+:where(#main-content,#modal,#toast) .form-total strong{font:400 28px/1.3 var(--serif)}
+:where(#main-content,#modal,#toast) .form-total span{font-size:14px}
+:where(#main-content,#modal,#toast) .form-total small{font-size:12px;color:var(--muted)}
+:where(#main-content,#modal,#toast) details{border-top:1px solid var(--line);padding:18px 0}
+:where(#main-content,#modal,#toast) details:last-child{border-bottom:1px solid var(--line)}
+:where(#main-content,#modal,#toast) summary{list-style:none;display:flex;justify-content:space-between;gap:20px;cursor:pointer;font:400 23px/1.3 var(--serif)}
+:where(#main-content,#modal,#toast) summary::-webkit-details-marker{display:none}
+:where(#main-content,#modal,#toast) summary::after{content:'+';font:400 18px var(--mono)}
+:where(#main-content,#modal,#toast) details[open] summary::after{content:'−'}
+:where(#main-content,#modal,#toast) details p{margin-top:14px;font-size:18px}
+:where(#main-content,#modal,#toast) .calendar{border:1px solid var(--line);padding:22px;border-radius:4px;align-self:start}
+:where(#main-content,#modal,#toast) .calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px}
+:where(#main-content,#modal,#toast) .calendar-head strong{font-size:17px;font-weight:500;text-transform:capitalize}
+:where(#main-content,#modal,#toast) .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+:where(#main-content,#modal,#toast) .weekday{text-align:center;padding:7px 0;font:400 12px var(--mono);color:var(--muted)}
+:where(#main-content,#modal,#toast) .day{position:relative;aspect-ratio:1;min-height:42px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;background:transparent;color:var(--muted);font-size:14px;border-radius:2px;padding:0}
+:where(#main-content,#modal,#toast) .day[disabled]{opacity:.65}
+:where(#main-content,#modal,#toast) .day.available{color:var(--ink);border-color:var(--line)}
+:where(#main-content,#modal,#toast) .day.available::after{content:'';width:4px;height:4px;background:var(--red);position:absolute;bottom:5px}
+:where(#main-content,#modal,#toast) .day[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+:where(#main-content,#modal,#toast) .day[aria-pressed=true]::after{background:var(--paper)}
+:where(#main-content,#modal,#toast) .session-list{display:grid;gap:10px;margin-top:20px}
+:where(#main-content,#modal,#toast) .session-option{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;text-align:left;background:transparent;border:1px solid var(--line);color:var(--ink);padding:14px;min-height:68px;border-radius:3px;font-size:14px}
+:where(#main-content,#modal,#toast) .session-option[aria-pressed=true]{border-color:var(--ink);background:var(--field)}
+:where(#main-content,#modal,#toast) .session-option strong{font-weight:500}
+:where(#main-content,#modal,#toast) .session-option small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+:where(#main-content,#modal,#toast) .session-detail{padding:22px 0 26px}
+:where(#main-content,#modal,#toast) .session-detail h2{font-size:32px}
+:where(#main-content,#modal,#toast) .session-detail p{font-size:18px}
+:where(#main-content,#modal,#toast) .booking-shell{grid-template-columns:5fr 7fr;display:grid;gap:clamp(24px,5vw,80px)}
+:where(#main-content,#modal,#toast) .booking-form-box{min-width:0}
+:where(#main-content,#modal,#toast) .booking-type-tabs{margin-bottom:26px}
+:where(#main-content,#modal,#toast) .calendar-empty{font-size:14px;padding-top:18px;color:var(--muted)}
+:where(#main-content,#modal,#toast) .success-mark{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--ink);border-radius:50%;font-size:24px;margin-bottom:22px}
+:where(#main-content,#modal,#toast) .confirmation{max-width:760px;margin:0 auto;padding:50px 20px 70px}
+:where(#main-content,#modal,#toast) .confirmation h1{font-size:44px}
+:where(#main-content,#modal,#toast) .confirmation .lead{font-size:20px}
+:where(#main-content,#modal,#toast) .confirmation table{margin:28px 0}
+:where(#main-content,#modal,#toast) .booking-record{padding:24px 0;border-top:1px solid var(--line)}
+:where(#main-content,#modal,#toast) .booking-record h3{font-size:28px;margin-bottom:12px}
+:where(#main-content,#modal,#toast) .booking-record .actions{margin-top:18px}
+:where(#main-content,#modal,#toast) .booking-record .meta{margin-bottom:12px}
+:where(#main-content,#modal,#toast) .cancelled{opacity:.65}
+:where(#main-content,#modal,#toast) .mail-preview{background:#f6f5f1;color:#171717;padding:30px;border:1px solid #17171722}
+:where(#main-content,#modal,#toast) .mail-preview p{color:#333}
+:where(#main-content,#modal,#toast) .mail-preview h2{color:#171717;font-size:32px;margin:22px 0}
+:where(#main-content,#modal,#toast) .mail-preview table td{border-color:#17171722}
+:where(#main-content,#modal,#toast) .mail-preview .mail-label{font:400 12px/1.6 var(--mono);color:#686862}
+:where(#main-content,#modal,#toast) .mail-preview .mail-footer{margin-top:28px;padding-top:18px;border-top:1px solid #17171722;font-size:13px}
+dialog{position:fixed;inset:0;max-width:820px;width:calc(100% - 32px);max-height:calc(100dvh - 48px);margin:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:36px;border-radius:5px;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#111a;backdrop-filter:blur(3px)}
+:where(#main-content,#modal,#toast) .modal-close{position:absolute;right:8px;top:8px;font-size:28px;z-index:3;background:var(--paper)}
+dialog h2{font-size:34px;padding-right:25px;margin-bottom:18px}
+:where(#main-content,#modal,#toast) .lightbox{max-width:1100px;padding:46px 20px 20px}
+:where(#main-content,#modal,#toast) .lightbox img{max-height:70dvh;object-fit:contain;margin:auto;width:auto}
+:where(#main-content,#modal,#toast) .lightbox p{font:400 13px/1.6 var(--sans);margin-top:15px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:calc(100% - 32px);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:3px;z-index:120;font-size:14px;opacity:0;pointer-events:none;transition:opacity .18s}
+.toast.show{opacity:1}
+:where(#main-content,#modal,#toast) .fade-in{animation:reveal .45s ease both}
+@keyframes reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:1000px){:where(#main-content,#modal,#toast) .booking-shell{gap:30px}}
+@media(max-width:1000px){:where(#main-content,#modal,#toast) .session-option{grid-template-columns:1fr}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .wrap{padding-inline:20px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .grid{gap:24px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) h1{font-size:42px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) h2{font-size:34px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .lead{font-size:19px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .page-head{padding-top:28px;padding-bottom:32px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .section{padding:48px 0}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .booking-shell{display:block}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .calendar{padding:18px;margin-bottom:30px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .day{min-height:40px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .session-option{grid-template-columns:1fr auto}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .booking-form-box{margin-top:32px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .form-grid{gap:16px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .article p{font-size:19px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .article h1{font-size:40px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .confirmation{padding-block:34px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .confirmation h1{font-size:38px}}
+@media(max-width:760px){dialog{padding:30px 20px 24px;max-height:calc(100dvh - 24px);width:calc(100% - 24px)}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .mail-preview{padding:20px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .mail-preview p{font-size:17px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .form-total strong{font-size:26px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .actions .btn{max-width:100%}}
+@media(max-width:380px){:where(#main-content,#modal,#toast) .wrap{padding-inline:16px}}
+@media(max-width:380px){:where(#main-content,#modal,#toast) .form-grid{grid-template-columns:1fr}}
+@media(max-width:380px){:where(#main-content,#modal,#toast) .form-grid>.full{grid-column:auto}}
+@media(max-width:380px){:where(#main-content,#modal,#toast) .calendar{padding:12px}}
+@media(max-width:380px){:where(#main-content,#modal,#toast) .day{min-height:35px}}
+@media(max-width:380px){:where(#main-content,#modal,#toast) .session-option{grid-template-columns:1fr}}
+@media(max-width:380px){:where(#main-content,#modal,#toast) .btn{padding-inline:16px}}
+@media(max-width:380px){:where(#main-content,#modal,#toast) .confirmation h1{font-size:34px}}
+:where(#main-content,#modal,#toast) .chip[aria-current=page]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+:where(#main-content,#modal,#toast) button.photo:focus-visible{outline-offset:-5px}
+:where(#main-content,#modal,#toast) .modal-close{min-width:44px;min-height:44px}
+:where(#main-content,#modal,#toast) #main-content:focus{outline:none}
+:where(#main-content,#modal,#toast) td{overflow-wrap:anywhere}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .grid{grid-template-columns:minmax(0,1fr)}}
+:where(#main-content,#modal,#toast) .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:where(#main-content,#modal,#toast) .brand-lockup{display:inline-flex;align-items:center;gap:9px;text-decoration:none;white-space:nowrap;color:var(--ink)}
+:where(#main-content,#modal,#toast) .brand-lockup svg{display:block;flex:none;width:24px;height:29px}
+:where(#main-content,#modal,#toast) .brand-lockup .brand-word{font:600 22px/1.1 var(--sans);letter-spacing:-.045em}
+:where(#main-content,#modal,#toast) .confirmation-brand{margin-bottom:26px}
+:where(#main-content,#modal,#toast) .confirmation-brand svg{width:28px;height:34px}
+:where(#main-content,#modal,#toast) .confirmation-brand .brand-word{font-size:25px}
+:where(#main-content,#modal,#toast) .confirmation .success-mark{display:block}
+:where(#main-content,#modal,#toast) .mail-preview .mail-brand{margin-top:0}
+:where(#main-content,#modal,#toast) .mail-brand img{object-fit:contain;max-width:38px}
+:where(#main-content,#modal,#toast) .day.rent-open{color:var(--ink);cursor:pointer}
+:where(#main-content,#modal,#toast) .day.rent-open:hover{border-color:var(--line)}
+:where(#main-content,#modal,#toast) .day.in-range{background:#1717171a;color:var(--ink);border-color:transparent;opacity:1}
+:where(#main-content,#modal,#toast) .day.booked{text-decoration:line-through}
+:where(#main-content,#modal,#toast) .day.rent-open[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+:where(#main-content,#modal,#toast) .rent-rules{margin:-6px 0 22px}
+:where(#main-content,#modal,#toast) .film-detail{margin-top:10px;font-size:14px;line-height:1.6}
+:where(#main-content,#modal,#toast) .rent-terms{margin:18px 0 0;padding-left:1.2em;line-height:1.6}
+:where(#main-content,#modal,#toast) .rent-terms li{margin-bottom:10px}
+:where(#main-content,#modal,#toast) .info-stack>div{padding:16px 0;border-top:1px solid var(--line)}
+:where(#main-content,#modal,#toast) .info-stack>div:last-child{border-bottom:1px solid var(--line)}
+:where(#main-content,#modal,#toast) .info-stack .m{display:block;margin-bottom:6px}
+:where(#main-content,#modal,#toast) .info-stack p{margin:0;text-align:left}
+:where(#main-content,#modal,#toast) .info-stack .info-line{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:2px 0}
+:where(#main-content,#modal,#toast) .info-stack .help{margin-top:6px}
+:where(#main-content,#modal,#toast) .hire-info{margin-bottom:20px}
+:where(#main-content,#modal,#toast) .info-stack p{font:400 17px/1.5 var(--sans)}
+:where(#main-content,#modal,#toast) .info-stack .help{font-size:14px}
+:where(#main-content,#modal,#toast) .info-stack .m{text-transform:uppercase}
+:where(#main-content,#modal,#toast) .session-list .session-option{border-color:var(--ink);background:var(--field)}
+:where(#main-content,#modal,#toast) .hire-terms{margin-top:14px;border-bottom:1px solid var(--line);padding-bottom:12px}
+:where(#main-content,#modal,#toast) .hire-terms summary{cursor:pointer;font:400 15px/1.5 var(--sans);text-decoration:underline;text-underline-offset:3px}
+:where(#main-content,#modal,#toast) .hire-terms[open] summary{margin-bottom:8px}
+:where(#main-content,#modal,#toast) .checkbox-label[hidden]{display:none}
+:where(#main-content,#modal,#toast) .policy-modal{max-width:680px}
+:where(#main-content,#modal,#toast) .policy-modal h2{margin-top:18px}
+:where(#main-content,#modal,#toast) .policy-modal #modal-title{margin-top:0}
+:where(#main-content,#modal,#toast) .policy-modal p,
+:where(#main-content,#modal,#toast) .policy-modal li{font:400 16px/1.55 var(--sans)}
+:where(#main-content,#modal,#toast) .agree-line a,
+:where(#main-content,#modal,#toast) .checkbox-label a[data-policy]{text-decoration:underline;text-underline-offset:3px}
+#modal .modal-close{position:sticky;top:0;float:right;margin:-20px -12px 0 8px;font-size:22px;line-height:1;width:40px;height:40px;min-width:40px;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--paper)}
+#modal #modal-title{padding-right:44px}
+#modal.lightbox .modal-close{position:absolute;float:none;margin:0;top:8px;right:8px}
+@media(max-width:760px){dialog h2{font-size:26px}}
+@media(max-width:760px){#modal .policy-modal h2:not(#modal-title){font-size:20px}}
+@media(max-width:760px){#modal .modal-close{margin:-18px -8px 0 6px}}
+#modal .modal-close{border:1px solid var(--line);box-shadow:0 2px 8px #0002}
+#modal.lightbox .modal-close{box-shadow:none}
+:where(#main-content,#modal,#toast) .lens-details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+:where(#main-content,#modal,#toast) .lens-details summary{cursor:pointer;font:400 15px/1.5 var(--sans);text-decoration:underline;text-underline-offset:3px}
+:where(#main-content,#modal,#toast) .lens-list{list-style:none;margin:10px 0;padding:0}
+:where(#main-content,#modal,#toast) .lens-list li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font:400 15px/1.4 var(--sans)}
+:where(#main-content,#modal,#toast) .lens-list small{display:block;color:var(--muted,#777);font-size:13px}
+:where(#main-content,#modal,#toast) .lens-list li>span:last-child{white-space:nowrap}
+:where(#main-content,#modal,#toast) .info-stack .info-line{display:block;padding:0}
+:where(#main-content,#modal,#toast) .info-stack .info-line+.info-line{margin-top:10px}
+:where(#main-content,#modal,#toast) .info-stack .info-line span{display:block}
+:where(#main-content,#modal,#toast) .info-stack .info-line span:first-child{font-weight:500}
+@media(max-width:900px){:where(#main-content,#modal,#toast) .book-photo-club{display:none}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .booking-type-tabs{gap:6px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .booking-type-tabs .chip{min-height:40px;padding:8px 8px;font-size:11px;letter-spacing:0}}
+:where(#main-content,#modal,#toast) .day.taken{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted);opacity:.85}
+:where(#main-content,#modal,#toast) .rent-camera{margin-bottom:24px}
+:where(#main-content,#modal,#toast) .day.rent-open{border-color:var(--line)}
+:where(#main-content,#modal,#toast) .day.rent-open::after{content:'';width:4px;height:4px;background:var(--red);position:absolute;bottom:5px}
+:where(#main-content,#modal,#toast) .day.rent-open[aria-pressed=true]::after{background:var(--paper)}
+:where(#main-content,#modal,#toast) .day.taken{border-color:var(--line);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:var(--ink);opacity:1}
+@media (max-width:600px){:where(#main-content,#modal,#toast) .club-part{grid-template-columns:1fr}}
+#modal .modal-close{-webkit-appearance:none;appearance:none;border:0;box-shadow:none;background:transparent;color:var(--ink);padding:0}
+#modal h2{padding-right:44px}
+#modal:focus{outline:none}
+#modal[open]:not(.lightbox){display:flex;flex-direction:column;overflow:hidden;padding:0}
+#modal .modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 20px 14px 36px;border-bottom:1px solid var(--line);flex:none}
+#modal .modal-head h2{margin:0;padding-right:0}
+#modal .modal-head .modal-close{position:static;float:none;margin:-6px -8px 0 0;flex:none}
+#modal:not(.lightbox) #modal-content{overflow:auto;overscroll-behavior:contain;padding:20px 36px 30px;flex:1 1 auto;min-height:0}
+@media (max-width:600px){#modal .modal-head{padding:18px 12px 12px 20px}}
+@media (max-width:600px){#modal:not(.lightbox) #modal-content{padding:16px 20px 24px}}
+:where(#main-content,#modal,#toast) .book-bar{display:none}
+@media (max-width:900px){:where(#main-content,#modal,#toast) .book-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -4px 14px #0001;transition:transform .2s}}
+@media (max-width:900px){:where(#main-content,#modal,#toast) .book-bar span{display:grid;line-height:1.25}}
+@media (max-width:900px){:where(#main-content,#modal,#toast) .book-bar small{font-size:12px;color:var(--muted)}}
+@media (max-width:900px){:where(#main-content,#modal,#toast) .book-bar strong{font:400 22px/1.2 var(--serif)}}
+@media (max-width:900px){:where(#main-content,#modal,#toast) .book-bar .btn{min-height:44px;padding:0 22px}}
+@media (max-width:900px){:where(#main-content,#modal,#toast) .book-bar.bar-hide{transform:translateY(110%)}}
+@media (max-width:900px){body:has(.book-bar) footer{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}}
+:where(#main-content,#modal,#toast) .page-head.booking-head{padding-top:24px;padding-bottom:26px}
+:where(#main-content,#modal,#toast) .booking-head + .section{padding-top:28px}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .page-head.booking-head{padding-top:16px;padding-bottom:18px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .booking-head h1{font-size:32px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .booking-head .lead{font-size:17px;margin-top:10px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .booking-head + .section{padding-top:20px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .booking-head + .section .booking-type-tabs{margin-bottom:18px}}
+:where(#main-content,#modal,#toast) .tabs-label{margin:0 0 10px;color:var(--muted)}
+:where(#main-content,#modal,#toast) .booking-type-tabs .chip:not([aria-current=page]){color:var(--muted);border-color:var(--line)}
+:where(#main-content,#modal,#toast) .booking-type-tabs .chip:not([aria-current=page]):hover{color:var(--ink);border-color:var(--ink)}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .booking-type-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent 100%)}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .booking-type-tabs::-webkit-scrollbar{display:none}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .booking-type-tabs .chip{flex:none;white-space:nowrap;padding:8px 12px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .booking-type-tabs.at-end{-webkit-mask-image:none;mask-image:none}}
+:where(#main-content,#modal,#toast) .session-detail .ds{display:none}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .session-detail .dl,
+:where(#main-content,#modal,#toast) .session-detail .tl{display:none}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .session-detail .ds{display:inline}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .session-detail h2{font-size:24px;line-height:1.25}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .session-detail h2+.space-top{margin-top:4px}}
+:where(#main-content,#modal,#toast) #party-help:empty{display:none}
+:where(#main-content,#modal,#toast) .hire-top{margin:0 0 32px;padding:0 0 26px;border-bottom:1px solid var(--line)}
+:where(#main-content,#modal,#toast) .hire-top .ht-m{display:none}
+:where(#main-content,#modal,#toast) .ht-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+:where(#main-content,#modal,#toast) .ht-cols .m,
+:where(#main-content,#modal,#toast) .hire-more .m{display:block;margin-bottom:8px}
+:where(#main-content,#modal,#toast) .ht-cols p{margin:0 0 4px}
+:where(#main-content,#modal,#toast) .hire-more{margin-top:20px}
+:where(#main-content,#modal,#toast) .hire-more summary{cursor:pointer;font-weight:500;list-style:none;display:inline-flex;gap:8px;align-items:center}
+:where(#main-content,#modal,#toast) .hire-more summary::-webkit-details-marker{display:none}
+:where(#main-content,#modal,#toast) .hire-more summary::after{content:'▾';transition:transform .2s}
+:where(#main-content,#modal,#toast) .hire-more[open] summary::after{transform:rotate(180deg)}
+:where(#main-content,#modal,#toast) .hire-more .info-stack{margin-top:14px}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .hire-top .ht-d{display:none}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .hire-top .ht-m{display:block}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .hire-top{margin-bottom:22px;padding-bottom:18px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .ht-m p{margin:0 0 6px}}
+:where(#main-content,#modal,#toast) .hire-top{border-bottom:0;padding-bottom:0}
+:where(#main-content,#modal,#toast) .ht-cols .info-line{display:block;margin:0 0 8px}
+:where(#main-content,#modal,#toast) .ht-cols .info-line span{display:block}
+:where(#main-content,#modal,#toast) .ht-cols .info-line span+span{color:var(--muted)}
+:where(#main-content,#modal,#toast) .lead,
+:where(#main-content,#modal,#toast) .hire-top p,
+:where(#main-content,#modal,#toast) .hire-top strong,
+:where(#main-content,#modal,#toast) .session-detail p,
+:where(#main-content,#modal,#toast) .hire-more summary{font-family:var(--sans)}
+:where(#main-content,#modal,#toast) .lead{font-size:18px;line-height:1.55}
+:where(#main-content,#modal,#toast) .hire-top p,
+:where(#main-content,#modal,#toast) .hire-top strong{font-size:16px;line-height:1.6}
+:where(#main-content,#modal,#toast) .hire-top strong{font-weight:600}
+:where(#main-content,#modal,#toast) .hire-more summary{font-size:16px;font-weight:600}
+:where(#main-content,#modal,#toast) .eyebrow,
+:where(#main-content,#modal,#toast) .m,
+:where(#main-content,#modal,#toast) .tabs-label{font:600 12.5px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+:where(#main-content,#modal,#toast) .tabs-label{text-transform:none;letter-spacing:0;font-size:14px;font-weight:500}
+:where(#main-content,#modal,#toast) .booking-type-tabs .chip{font:500 14px/1.3 var(--sans);letter-spacing:0}
+:where(#main-content,#modal,#toast) .form-total small,
+:where(#main-content,#modal,#toast) .help{font-size:13.5px}
+:where(#main-content,#modal,#toast) .session-detail p{font-size:16px}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .lead{font-size:17px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .booking-type-tabs .chip{font-size:13px}}
+:where(#main-content,#modal,#toast) .day{font-size:16px}
+:where(#main-content,#modal,#toast) .day.available:not([aria-pressed=true]){font-weight:600;color:var(--ink)}
+:where(#main-content,#modal,#toast) .day:not(.available):not(.rent-open):not([aria-pressed=true]){opacity:.6}
+:where(#main-content,#modal,#toast) .weekday{font:600 12px var(--sans);color:var(--char)}
+:where(#main-content,#modal,#toast) input[type=checkbox]{width:20px;height:20px;min-height:20px;flex:none;margin-top:2px}
+:where(#main-content,#modal,#toast) :is(#workshop-form,#rental-form) label{font-size:15px}
+:where(#main-content,#modal,#toast) .session-detail .info-stack{margin-top:10px}
+:where(#main-content,#modal,#toast) .session-detail .info-stack>div{border:0;padding:0}
+@media(max-width:760px){:where(#main-content,#modal,#toast) :is(#workshop-form,#rental-form) .form-grid{grid-template-columns:1fr}}
+:where(#main-content,#modal,#toast) .lead,
+:where(#main-content,#modal,#toast) .session-detail p,
+:where(#main-content,#modal,#toast) .info-stack p{font-weight:500;color:var(--ink)}
+:where(#main-content,#modal,#toast) .info-stack p,
+:where(#main-content,#modal,#toast) .session-detail p{font-size:17px}
+:where(#main-content,#modal,#toast) .lead{font-size:20px}
+:where(#main-content,#modal,#toast) :is(#workshop-form,#rental-form) label{font-weight:500}
+@media(max-width:760px){:where(#main-content,#modal,#toast) .lead{font-size:18px}}
+@media(max-width:760px){:where(#main-content,#modal,#toast) h1,
+:where(#main-content,#modal,#toast) h2{font-weight:400}}
+:where(#main-content,#modal,#toast) .form-total>span{font-size:15px;font-weight:500}
+:where(#main-content,#modal,#toast) .form-total>span small{font-weight:400}
+:where(#main-content,#modal,#toast) .price-sum{margin-top:16px}
+:where(#main-content,#modal,#toast) .price-sum p{margin:0;font:400 16px/1.5 var(--sans);color:var(--ink)}
+:where(#main-content,#modal,#toast) .price-sum .ps-main{font-size:17px}
+:where(#main-content,#modal,#toast) .price-sum .ps-main strong{font-weight:600;font-size:20px;margin-right:4px}
+:where(#main-content,#modal,#toast) .price-sum .ps-note{color:var(--muted);font-size:15px;margin:4px 0 14px}
+:where(#main-content,#modal,#toast) .price-sum .ps-kv strong{font-weight:600}
+:where(#main-content,#modal,#toast) .price-sum .ps-kv+.ps-kv{margin-top:2px}
+:where(#main-content,#modal,#toast) .price-sum p{font-weight:400;font-size:16px}
+:where(#main-content,#modal,#toast) .price-sum .ps-main{font-size:17px;font-weight:500}
+:where(#main-content,#modal,#toast) .price-sum .ps-note{color:var(--muted);font-size:15px}
+:where(#main-content,#modal,#toast) .price-sum .space{margin-top:14px}
+:where(#main-content,#modal,#toast) .price-sum .ps-kv+.ps-note{margin-top:8px}
+@media(max-width:760px){:where(#main-content,#modal,#toast) :is(#workshop-form,#rental-form) .form-grid.party-row{grid-template-columns:1fr 1fr}}
+:where(#main-content,#modal,#toast) .rent-winter{min-height:260px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:24px;border:1px solid var(--line);margin-top:12px}
+:where(#main-content,#modal,#toast) .rent-winter p{margin:0;font:400 16px/1.55 var(--sans);color:var(--ink)}
+:where(#main-content,#modal,#toast) .day.rent-open:not([aria-pressed=true]){font-weight:600;color:var(--ink)}
+@media (hover:none){:where(#main-content,#modal,#toast) .icon-btn:hover{background:transparent}}
+:where(#main-content,#modal,#toast) .hire-more .info-stack p{font-size:16px;font-weight:400;line-height:1.6}
+:where(#main-content,#modal,#toast) .rent-rules{font-size:16px;font-weight:400;line-height:1.55;color:var(--ink)}
+@media(max-width:1000px){html.menu-open .book-bar{display:none}}
+:root[data-theme=dark] :where(#main-content,#modal,#toast) main h1,
+:root[data-theme=dark] :where(#main-content,#modal,#toast) main h2,
+:root[data-theme=dark] :where(#main-content,#modal,#toast) .price-sum strong,
+:root[data-theme=dark] :where(#main-content,#modal,#toast) .form-total strong,
+:root[data-theme=dark] :where(#main-content,#modal,#toast) .book-bar strong{text-shadow:0 0 18px #e5483c66}
+:root[data-theme=dark] :where(#main-content,#modal,#toast) .btn:not(.outline),
+:root[data-theme=dark] :where(#main-content,#modal,#toast) .day[aria-pressed=true],
+:root[data-theme=dark] :where(#main-content,#modal,#toast) .chip[aria-current=page]{background:#c8372d;border-color:#c8372d;color:#140c0b}
+:root[data-theme=dark] :where(#main-content,#modal,#toast) .day[aria-pressed=true]::after{background:#140c0b}
+:root[data-theme=dark] :where(#main-content,#modal,#toast) .day.available::after{background:#e5483c;box-shadow:0 0 6px #e5483c}
+:root[data-theme=dark] :where(#main-content,#modal,#toast) .book-bar{background:#140c0b}
+:where(#main-content,#modal,#toast) .section p:not(.cap):not(.eyebrow):not(.m){font-family:var(--sans)}

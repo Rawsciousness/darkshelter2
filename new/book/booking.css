@@ -1,0 +1,164 @@
+/* Booking pages in the new design, 26 Dec 2026.
+   engine.css carries the booking engine's own rules over from the current site, unchanged.
+   This file gives them the new look: one type scale (15 · 17 · 21 · 26 · 33 · 41 · 52 px), two typefaces,
+   spacing in steps of 8, no all-caps labels, thin lines, nothing below 15px, tap targets of 44px,
+   and the red safelight in dark mode on every booking type. */
+:root{--field:#ffffff80}
+:root[data-theme=dark]{--field:#e5483c0d}
+:where(#main-content,#modal,#toast){font-family:var(--sans)}
+
+/* the same frame tweaks as the other new pages */
+body{font-size:17px}
+.testbar,.offer{font-size:15px}
+.tool,.menu-btn{font-size:15px}
+nav.main a.btn,.btn{font-size:15px}
+@media(max-width:380px){.logo{font-size:17px}}
+@media(max-width:760px){.wrap{padding:0 24px}}
+.offer{border-bottom:0}
+header{border-bottom:0}
+main:focus{outline:none}
+
+/* type: sans for reading, serif for headings and prices */
+:where(#main-content,#modal) p,:where(#main-content,#modal) li,:where(#main-content,#modal) td{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--char)}
+:where(#main-content,#modal) h1,:where(#main-content,#modal) h2,:where(#main-content,#modal) h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+#main-content h1{font-size:clamp(33px,4vw,52px);line-height:1.05}
+#main-content h2{font-size:clamp(26px,2.6vw,33px);line-height:1.15}
+#main-content h3{font-size:26px;line-height:1.2}
+:where(#main-content,#modal) .lead{font:400 21px/1.5 var(--sans);color:var(--char);max-width:44ch;margin-top:24px}
+:where(#main-content,#modal) .help,:where(#main-content,#modal) .meta,:where(#main-content,#modal) .form-total small,:where(#main-content,#modal) .ps-note,:where(#main-content,#modal) .calendar-empty{font-size:15px;line-height:1.6;color:var(--muted)}
+:where(#main-content,#modal) .help{font-family:var(--sans)}
+/* labels: sentence case, no capitals, no typewriter */
+:where(#main-content,#modal) .eyebrow,:where(#main-content,#modal) .m,:where(#main-content,#modal) .cap,:where(#main-content,#modal) .tabs-label{font:500 17px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--muted)}
+:where(#main-content,#modal) .info-stack .m,:where(#main-content,#modal) .ht-cols .m,:where(#main-content,#modal) .hire-more .m{font:600 15px/1.5 var(--sans);color:var(--ink);text-transform:none;letter-spacing:0;margin-bottom:8px}
+:where(#main-content,#modal) .tabs-label{font-size:15px;margin:0 0 8px}
+
+/* page head */
+#main-content .page-head.booking-head{padding:clamp(32px,4vw,64px) 0 0}
+#main-content .booking-head .eyebrow{margin-bottom:16px}
+#main-content .booking-head h1{max-width:18ch}
+#main-content .booking-head+.section{padding:40px 0 clamp(64px,7vw,96px);border-top:0}
+
+/* choosing the booking type: a row of thin-lined buttons, the chosen one filled */
+#main-content .booking-type-tabs{gap:8px;margin-bottom:48px}
+#main-content .booking-type-tabs .chip{font:500 15px/1.3 var(--sans);letter-spacing:0;min-height:44px;padding:10px 16px;display:inline-flex;align-items:center}
+#main-content .booking-type-tabs .chip:not([aria-current=page]){color:var(--ink);border-color:var(--line)}
+#main-content .booking-type-tabs .chip:not([aria-current=page]):hover{border-color:var(--ink)}
+
+/* calendar: thin lines instead of a box */
+#main-content .calendar{border:0;border-top:1px solid var(--ink);border-radius:0;padding:16px 0 0}
+#main-content .calendar-head{margin-bottom:16px}
+#main-content .calendar-head strong{font:500 17px/1.4 var(--sans)}
+#main-content .calendar-head .icon-btn{font-size:21px;min-width:44px;height:44px}
+#main-content .weekday{font:500 15px/1.4 var(--sans);color:var(--muted);text-align:center;padding-bottom:8px}
+#main-content .day{font-size:17px;min-height:44px}
+#main-content .day.available:not([aria-pressed=true]),#main-content .day.rent-open:not([aria-pressed=true]){font-weight:600}
+/* days you cannot book stay readable: plain grey numbers, no line, no dot */
+#main-content .day[disabled]:not(.taken),#main-content .day:not(.available):not(.rent-open):not(.taken):not([aria-pressed=true]){opacity:1;color:var(--muted)}
+
+/* the photograph under the calendar is a print with a white border */
+#main-content .book-photo-club{margin-top:48px;background:var(--sheet);padding:clamp(12px,1.4vw,20px) clamp(12px,1.4vw,20px) clamp(32px,3vw,48px)}
+#main-content .book-photo-club .photo{display:block}
+
+/* the chosen day and the form */
+#main-content .session-detail{padding:0 0 24px}
+#main-content .session-detail h2{font-size:clamp(26px,2.6vw,33px)}
+#main-content .session-detail p,#main-content .price-sum p,#main-content .rent-rules{font:400 17px/1.6 var(--sans);color:var(--char)}
+@media(min-width:761px){#main-content .session-detail .tl{display:block}}
+#main-content .price-sum .ps-main{color:var(--ink);font-weight:500}
+#main-content .price-sum .ps-main strong{font-size:21px;font-weight:600}
+#main-content .price-sum .ps-note{font-size:15px;color:var(--muted)}
+#main-content .price-sum .ps-kv strong{color:var(--ink)}
+#main-content .price-sum a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-underline-offset:4px}
+:where(#main-content,#modal) label{font:500 15px/1.5 var(--sans);color:var(--ink);gap:8px}
+:where(#main-content,#modal) label .help{font-weight:400}
+:where(#main-content,#modal) :is(input:not([type=checkbox]),select,textarea){font:400 17px/1.4 var(--sans);min-height:48px;border:1px solid var(--line);border-radius:2px;background-color:var(--field);color:var(--ink)}
+:where(#main-content,#modal) :is(input,select,textarea):focus{border-color:var(--ink)}
+:where(#main-content,#modal) .checkbox-label{font:400 15px/1.6 var(--sans);color:var(--char)}
+:where(#main-content,#modal) input[type=checkbox]{width:22px;height:22px;min-height:22px;flex:none;margin-top:1px;accent-color:var(--ink)}
+:where(#main-content,#modal) .form-status{font-size:15px}
+#main-content .form-total{padding:16px 0;border-block:1px solid var(--line)}
+#main-content .form-total>span{font:600 15px/1.5 var(--sans);color:var(--ink)}
+#main-content .form-total>span small{font-weight:400}
+#main-content .form-total strong{font:400 33px/1.2 var(--serif);color:var(--ink)}
+#main-content .agree-line{font-size:15px}
+#main-content .agree-line a,#main-content .checkbox-label a[data-policy],#main-content .film-switch a,#main-content .help a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#main-content .film-switch{font-size:17px}
+#main-content .film-switch a{display:inline-flex;align-items:center;min-height:44px}
+#main-content .notice{font:400 15px/1.6 var(--sans);background:transparent;padding:8px 0 8px 16px}
+
+/* buttons: the same as the rest of the new site */
+:where(#main-content,#modal) .btn{font:500 15px/1.3 var(--sans);min-height:48px;padding:12px 22px;border-radius:2px}
+:where(#main-content,#modal) .btn.small{min-height:44px}
+:where(#main-content,#modal) .text-link{font-size:15px;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+:where(#main-content,#modal) .icon-btn{font-size:17px}
+
+/* darkroom rental: when, who, first session */
+#main-content .hire-top{margin-bottom:48px;padding-top:16px;border-top:1px solid var(--ink)}
+#main-content .hire-top p,#main-content .hire-top strong{font:400 17px/1.6 var(--sans);color:var(--char)}
+#main-content .hire-top strong{font-weight:600;color:var(--ink)}
+#main-content .ht-cols .info-line span+span{color:var(--muted)}
+#main-content .hire-more summary{font:600 17px/1.5 var(--sans);min-height:44px;color:var(--ink)}
+#main-content .info-stack p{font:400 17px/1.6 var(--sans);color:var(--char)}
+
+/* cameras: lens list */
+:where(#main-content,#modal) .lens-details summary{font-size:17px;min-height:44px;display:flex;align-items:center}
+:where(#main-content,#modal) .lens-list li{font-size:17px}
+:where(#main-content,#modal) .lens-list small{font-size:15px;color:var(--muted)}
+#main-content .rent-winter{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0}
+#main-content .rent-winter p{font-size:17px}
+
+/* phone price bar */
+@media(max-width:900px){
+ #main-content .book-bar{background:var(--paper);box-shadow:none}
+ #main-content .book-bar small{font-size:15px}
+ #main-content .book-bar strong{font:400 21px/1.2 var(--serif)}
+ #main-content .book-bar .btn{min-height:48px}
+}
+
+/* after booking: confirmation and requests */
+#main-content .confirmation{max-width:760px;padding:clamp(48px,6vw,96px) 0;margin:0 auto}
+@media(max-width:760px){#main-content .confirmation{padding:48px 24px}}
+#main-content .confirmation-brand{display:none}
+#main-content .confirmation h1{font-size:clamp(33px,4vw,41px)}
+#main-content .confirmation .lead{font-size:21px}
+#main-content .success-mark{width:48px;height:48px;font-size:21px}
+:where(#main-content,#modal) table{font:400 17px/1.6 var(--sans)}
+:where(#main-content,#modal) td{font-size:17px;padding:16px 8px 16px 0}
+:where(#main-content,#modal) td:first-child{font-size:15px;font-weight:600;color:var(--ink);width:34%}
+#main-content .booking-record h3{font-size:26px}
+#main-content .booking-record .eyebrow{font-size:15px;margin-bottom:8px}
+#main-content .empty h3{font-size:26px}
+#main-content .article{max-width:760px}
+
+/* pop-ups */
+#modal{font-family:var(--sans)}
+#modal h2,#modal .modal-head h2{font:400 26px/1.2 var(--serif)}
+#modal .modal-close{width:44px;height:44px;min-width:44px;min-height:44px;font-size:26px}
+#modal .policy-modal p,#modal .policy-modal li{font-size:17px}
+#modal.lightbox h2{font:500 17px/1.4 var(--sans)}
+.toast{font:500 15px/1.4 var(--sans)}
+
+@media(max-width:760px){
+ #main-content .page-head.booking-head{padding-top:32px}
+ #main-content .booking-head .lead{font-size:17px;margin-top:16px}
+ #main-content .booking-head+.section{padding-top:32px}
+ #main-content .booking-type-tabs{margin-bottom:32px;margin-inline:-24px;padding-inline:24px;scroll-padding-inline:24px}
+ #main-content .booking-type-tabs .chip{font-size:15px;padding:10px 14px}
+ #main-content .session-detail h2{font-size:26px}
+ #main-content .calendar{padding:16px 0 0;margin-bottom:32px}
+ #main-content .day{min-height:44px}
+ #main-content .book-photo-club{display:none}
+}
+
+/* Safelight: the red look on every booking type (until now only From negative to print had it) */
+:root[data-theme=dark] #main-content h1,:root[data-theme=dark] #main-content h2,:root[data-theme=dark] #main-content .price-sum strong,:root[data-theme=dark] #main-content .form-total strong,:root[data-theme=dark] #main-content .book-bar strong{text-shadow:0 0 18px #e5483c66}
+:root[data-theme=dark] :where(#main-content,#modal) .btn:not(.outline),:root[data-theme=dark] #main-content .day[aria-pressed=true],:root[data-theme=dark] #main-content .chip[aria-current=page]{background:#e5483c;border-color:#e5483c;color:#150c0b}
+:root[data-theme=dark] :where(#main-content,#modal) .btn:not(.outline):hover{background:transparent;color:var(--ink)}
+:root[data-theme=dark] #main-content .day[aria-pressed=true]::after{background:#150c0b}
+:root[data-theme=dark] #main-content .day.available::after,:root[data-theme=dark] #main-content .day.rent-open::after{background:#e5483c;box-shadow:0 0 6px #e5483c}
+:root[data-theme=dark] #main-content .day.in-range{background:#e5483c26}
+:root[data-theme=dark] #main-content .book-bar{background:#150c0b}
+:root[data-theme=dark] :where(#main-content,#modal) input[type=checkbox]{accent-color:#e5483c}
+:root[data-theme=dark] #modal{background:#150c0b}
+:root[data-theme=dark] #main-content .book-photo-club{background:var(--sheet)}
+#main-content .confirmation .success-mark{display:grid;place-items:center}
