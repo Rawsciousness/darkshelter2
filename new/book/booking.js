@@ -361,6 +361,10 @@ const freshArrival=()=>{let nav='navigate';try{nav=performance.getEntriesByType(
  return nav==='navigate'&&!fromBook;};
 function bookFrame(){document.documentElement.lang='en';$('#modal [data-close]')?.setAttribute('aria-label',C().close);
  if(freshArrival())clearBook();loadBook();document.documentElement.dataset.view='book';
+ /* from a camera's Rent a camera button on the Cameras page: that camera is already chosen */
+ const qc=new URLSearchParams(location.search).get('camera');
+ if(qc!==null){if(BOOK_TYPE==='rental'&&CFG.cameras.some(a=>a.id===qc)){state.camera=qc;if(state.drafts[FORM_ID])state.drafts[FORM_ID].camera=qc;}
+  history.replaceState(history.state,'',location.pathname+location.hash);}
  addEventListener('pagehide',()=>{readDrafts();});
  /* Back, Forward and reload: the browser puts back old field values by itself; draw the form again from what was saved */
  let navType='navigate';try{navType=performance.getEntriesByType('navigation')[0].type;}catch{}
