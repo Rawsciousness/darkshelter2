@@ -10,13 +10,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css?v=20261225">
-<link rel="stylesheet" href="home.css?v=20261225">
+<link rel="stylesheet" href="home.css?v=20261225c">
 <script>try{var t=localStorage.getItem('ds-new-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
 <body>
 
-<div class="testbar"><b>Test version</b> of the new design · placeholder photos · not the live site</div>
-<div class="offer">Opening offer: 25% off the first 10 bookings <span>· then 15% off until the end of June</span></div>
+<div class="testbar"><b>Test version</b> of the new design, with placeholder photos. Not the live site.</div>
+<div class="offer">Opening offer: 25% off the first 10 bookings<span>, then 15% off until the end of June</span></div>
 
 <header>
  <div class="wrap hd">
@@ -44,9 +44,8 @@
 <!-- 1. Opening -->
 <section class="open">
  <div class="wrap">
-  <figure class="print">
-   <div class="band develop color on"><img src="../darkroom.webp" alt="Hands lifting a print from the developer tray under the red safelight" width="1600" height="1067" fetchpriority="high"></div>
-   <figcaption class="note cap">Under the safelight · placeholder for the 4×5 photograph</figcaption>
+  <figure class="print band-print">
+   <div class="band develop color on"><img src="../darkroom.webp" alt="Hands lifting a print from the developer tray under the red safelight" width="1600" height="1067" fetchpriority="high"><figcaption class="margin"><span class="ph">Under the safelight, placeholder for the 4×5 photograph</span></figcaption></div>
   </figure>
   <div class="row">
    <div>
@@ -61,134 +60,66 @@
  </div>
 </section>
 
-<!-- 2. Choose your day -->
+<!-- 2. Choose your day: three prints, the words on the margin -->
 <section class="sec choose" id="choose">
  <div class="wrap">
-  <div class="sec-head"><h2>Choose your day</h2></div>
-  <div class="pin">
-   <div class="stick">
-    <div class="sheet" aria-hidden="true">
-     <div class="edge"><span>DARKSHELTER 400</span><span>120</span></div>
-     <div class="track">
-      <a class="fr" data-i="0" href="darkroom/" tabindex="-1"><div class="neg"><img src="../workshop.webp" alt="" loading="lazy"></div><svg class="pencil" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 3C78 2 98 20 97 50S76 98 48 97 2 79 3 49 22 4 54 4"/></svg></a>
-      <a class="fr" data-i="1" href="club/" tabindex="-1"><div class="neg"><img src="../photo-large.webp" alt="" loading="lazy"></div><svg class="pencil" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M48 4C80 3 97 22 96 51S74 97 50 96 3 80 4 48 24 5 52 5"/></svg></a>
-      <a class="fr" data-i="2" href="cameras/" tabindex="-1"><div class="neg"><img src="../cameras.webp" alt="" loading="lazy"></div><svg class="pencil" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M51 3C77 4 98 21 96 51S75 97 49 97 3 78 4 50 25 3 55 5"/></svg></a>
-     </div>
-     <div class="edge b"><span>1 ▸ 2 ▸ 3 ▸</span><span>KALOPANAYIOTIS</span></div>
-    </div>
-    <div class="days">
-     <a class="day" data-i="0" href="darkroom/"><span class="n">01</span><h3>Print your own photographs</h3><p>Four guided hours in the darkroom, for beginners. Bring your black-and-white negatives, or shoot them first with one of our cameras the day before.</p><span class="pr">from €120 per person →</span></a>
-     <a class="day" data-i="1" href="club/"><span class="n">02</span><h3>A day with a 4×5 camera</h3><p>One sheet of film, one picture at a time. A slow, beginner-friendly day with a large-format camera, with lunch in the village.</p><span class="pr">from €180 per person →</span></a>
-     <a class="day" data-i="2" href="cameras/"><span class="n">03</span><h3>Take a film camera for the day</h3><p>Choose a camera from our collection and spend the day on film. We develop your black-and-white rolls.</p><span class="pr">from €8 per day →</span></a>
-    </div>
-   </div>
+  <h2>Choose your day</h2>
+  <div class="days">
+   <a class="day" href="darkroom/"><span class="neg sheet"><img src="img/club-darkroom-900.webp" srcset="img/club-darkroom-560.webp 560w, img/club-darkroom-900.webp 900w" sizes="(max-width: 760px) 128px, 360px" width="900" height="900" alt="" loading="lazy"></span><span class="m"><span class="nm">Print your own photographs</span><span class="ds">Four guided hours in the darkroom, for beginners. Bring your black-and-white negatives, or shoot them first with one of our cameras the day before.</span><span class="pr">from €120 per person</span></span></a>
+   <a class="day" href="club/"><span class="neg sheet"><img src="img/club-camera-900.webp" srcset="img/club-camera-560.webp 560w, img/club-camera-900.webp 900w" sizes="(max-width: 760px) 128px, 360px" width="900" height="900" alt="" loading="lazy"></span><span class="m"><span class="nm">A day with a 4×5 camera</span><span class="ds">One sheet of film, one picture at a time. A slow, beginner-friendly day with a large-format camera, with lunch in the village.</span><span class="pr">from €180 per person</span></span></a>
+   <a class="day" href="cameras/"><span class="neg sheet"><img src="img/cam-hero-900.webp" srcset="img/cam-hero-480.webp 480w, img/cam-hero-900.webp 900w" sizes="(max-width: 760px) 128px, 360px" width="900" height="900" alt="" loading="lazy"></span><span class="m"><span class="nm">Take a film camera for the day</span><span class="ds">Choose a camera from our collection and spend the day on film. We develop your black-and-white rolls.</span><span class="pr">from €8 per day</span></span></a>
   </div>
-  <p class="hire">Already print? <a class="more" href="../#book/hire">Rent the darkroom and work at your own pace →</a> · from €55</p>
+  <p class="hire">Already print? <a href="../#book/hire">Rent the darkroom and work at your own pace</a>, from €55</p>
  </div>
 </section>
 
 <div class="strip-div" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-<!-- 3. Under the safelight -->
+<!-- 3. Under the safelight: the page's one special moment, the print develops -->
 <section class="sec">
  <div class="wrap safe">
   <figure class="print">
-   <div class="neg develop"><img src="../workshop.webp" alt="Guests at the enlarger" loading="lazy"></div>
-   <figcaption class="note">Hasselblad 553 ELX · HP5 · f/8 · 12 s · grade 3 <span>(sample note)</span></figcaption>
+   <div class="neg sheet develop"><img src="img/club-darkroom-900.webp" srcset="img/club-darkroom-560.webp 560w, img/club-darkroom-900.webp 900w" sizes="(max-width: 760px) 100vw, 460px" width="900" height="900" alt="Guests at the enlarger" loading="lazy"><figcaption class="margin"><span class="note">Hasselblad 553 ELX · HP5 · f/8 · 12 s · grade 3 <span>(sample note)</span></span></figcaption></div>
   </figure>
   <div>
-   <p class="label">Under the safelight</p>
+   <p class="name">Under the safelight</p>
    <ol><li>Choose a frame.</li><li>Make a test strip.</li><li>Watch your photograph appear.</li></ol>
-   <a class="more" href="darkroom/#steps">How a workshop works →</a>
+   <a class="more" href="darkroom/#steps">How a workshop works</a>
   </div>
  </div>
 </section>
 
 <!-- 4. Good to know -->
-<section class="sec" style="padding-top:0">
+<section class="sec tight">
  <div class="wrap">
-  <div class="know">
-   <div><b>No experience needed</b><span>We guide you from the first frame to the dry print.</span></div>
-   <div><b>Everything included</b><span>Paper, chemistry, equipment, and coffee.</span></div>
-   <div><b>Your own session</b><span>At weekends the darkroom is yours. Fridays are shared.</span></div>
-   <div><b>In English and Greek</b><span>Ask anything, in either language.</span></div>
-  </div>
+  <dl class="know">
+   <div><dt>No experience needed</dt><dd>We guide you from the first frame to the dry print.</dd></div>
+   <div><dt>Everything included</dt><dd>Paper, chemistry, equipment, and coffee.</dd></div>
+   <div><dt>Your own session</dt><dd>At weekends the darkroom is yours. Fridays are shared.</dd></div>
+   <div><dt>In English and Greek</dt><dd>Ask anything, in either language.</dd></div>
+  </dl>
  </div>
 </section>
 
 <div class="strip-div" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-<!-- 5. A day with a 4×5 camera -->
-<section class="sec">
+<!-- 5. Why we're here: the short version of the story on the Studio page -->
+<section class="sec why">
  <div class="wrap split">
   <figure class="print">
-   <div class="neg develop color"><img src="../photo-large.webp" alt="A large-format camera on a tripod" loading="lazy"></div>
-   <figcaption class="note">4×5 view camera · placeholder photograph</figcaption>
+   <div class="neg sheet"><img src="img/visit-village-900.webp" srcset="img/visit-village-560.webp 560w, img/visit-village-900.webp 900w" sizes="(max-width: 760px) 100vw, 460px" width="900" height="900" alt="A stone house in Kalopanayiotis" loading="lazy"><figcaption class="margin"><span class="ph">Kalopanayiotis, placeholder photograph</span></figcaption></div>
   </figure>
   <div class="txt">
-   <p class="label">Club F/65</p>
-   <h2>Step under the dark cloth.</h2>
-   <p class="lead">A 4×5 sheet of film holds extraordinary detail and deep, rich tones. You compose upside down on the ground glass, then take a single, considered frame.</p>
-   <p class="facts"><span>Wednesdays</span><span>09:00–15:30</span><span>Up to 2 people</span><span>Lunch in the village</span></p>
-   <p><a class="more" href="club/">See the day →</a></p>
-  </div>
- </div>
-</section>
-
-<!-- 6. From the camera collection -->
-<section class="sec" style="padding-top:0">
- <div class="wrap split rev">
-  <figure class="print">
-   <div class="neg develop"><img src="../cameras.webp" alt="Film cameras from the collection" loading="lazy"></div>
-   <figcaption class="note">From the camera collection · placeholder photograph</figcaption>
-  </figure>
-  <div class="txt">
-   <p class="label">Cameras</p>
-   <h2>Take a film camera for the day.</h2>
-   <p class="lead">Collect it in the morning, spend the day on black-and-white film, bring it back in the evening. We develop your rolls.</p>
-   <div class="cams">
-    <div>Holga<span>€8</span></div><div>Zenit 11<span>€10</span></div><div>Minolta SRT Super<span>€12</span></div><div>Canon AE-1 Program<span>€17</span></div>
-   </div>
-   <p class="note">Per day · summer season · developing €6 a roll</p>
-   <p><a class="more" href="cameras/">Explore the cameras →</a></p>
-  </div>
- </div>
-</section>
-
-<div class="strip-div" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-
-<!-- 7. The village and why we're here -->
-<section class="sec">
- <div class="wrap split">
-  <figure class="print">
-   <div class="neg develop"><img src="../village.webp" alt="A stone house in Kalopanayiotis" loading="lazy"></div>
-   <figcaption class="note">Kalopanayiotis · placeholder photograph</figcaption>
-  </figure>
-  <div class="txt">
-   <p class="label">Why we're here</p>
+   <p class="name">Why we're here</p>
    <h2>It started as a way to slow down.</h2>
    <p class="lead">After years of long, busy days, the darkroom was the one place where time stopped: red light, quiet, a print slowly appearing. Now we share it with anyone who'd like to try.</p>
-   <p>We meet at Armarolla, a shop of local artists in Kalopanayiotis, in the Marathasa valley of the Troodos mountains.</p>
-   <p class="btns" style="gap:22px"><a class="more" href="studio/">Our story →</a><a class="more" href="visit/">Plan your visit →</a></p>
+   <p>DARKSHELTER grew out of Armarolla, a shop in Kalopanayiotis dedicated to local handicrafts and natural products from the land, where we also meet.</p>
+   <p class="links"><a class="more" href="studio/">Our story</a><a class="more" href="visit/">Plan your visit</a></p>
   </div>
  </div>
 </section>
 
-<!-- 9. From the Journal -->
-<section class="sec" style="padding-top:0">
- <div class="wrap">
-  <div class="sec-head"><h2>From the Journal</h2><a class="more" href="journal/">All articles →</a></div>
-  <div class="jr">
-   <a href="journal/your-first-darkroom-workshop/"><p class="label">Darkroom</p><h3>Your First Darkroom Workshop</h3><p>What to expect, from the first frame to the dry print.</p></a>
-   <a href="journal/what-is-a-test-strip/"><p class="label">Darkroom</p><h3>What Is a Test Strip, and Why Do We Make One?</h3><p>The small strip that decides the whole print.</p></a>
-   <a href="journal/choosing-your-first-roll-of-film/"><p class="label">Film</p><h3>Choosing Your First Roll of Film</h3><p>A simple place to start.</p></a>
-  </div>
- </div>
-</section>
-
-<div class="strip-div" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-
-<!-- 10. Closing -->
+<!-- 6. Closing -->
 <section class="sec close">
  <div class="wrap">
   <h2>Come and slow down.</h2>
