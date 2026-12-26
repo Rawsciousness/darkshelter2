@@ -12,6 +12,13 @@
 <link rel="stylesheet" href="../site.css?v=20261225">
 <script>try{var t=localStorage.getItem('ds-new-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <style>
+/* our type scale (26 Dec 2026): 15 · 17 · 21 · 26 · 33 · 41 · 52 px; the typewriter only for darkroom notes */
+body{font-size:17px}
+h1{font-size:clamp(33px,4vw,52px);line-height:1.05}
+h2{font-size:clamp(26px,3vw,41px);line-height:1.1}
+.lead{font-size:21px;line-height:1.5}
+@media(max-width:760px){body,p,li,dd,dt{font-size:17px}.lead{font-size:17px}}
+.top .print figcaption.note{font-family:var(--sans)}
 .top{padding:44px 0 8px;display:grid;grid-template-columns:6fr 5fr;grid-template-rows:auto 1fr;grid-template-areas:"head photo" "opts photo";column-gap:44px;row-gap:28px}
 .top .head{grid-area:head}
 .top .print{grid-area:photo;align-self:start}
@@ -22,16 +29,17 @@
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:0}
 .opt{padding:0 24px 0 0;display:flex;flex-direction:column;gap:8px}
 .opt+.opt{padding:0 0 0 24px;border-left:1px solid var(--line)}
-.opt h3{font-size:clamp(21px,1.8vw,24px)}
-.opt p{font-size:15.5px}
+.opt h3{font-size:26px}
+@media(max-width:860px){.opt h3{font-size:21px}}
+.opt p{font-size:17px}
 .opt p{color:var(--char)}
-.opt .when{font:400 15px/1.5 var(--mono);color:var(--muted)}
+.opt .when{font:400 15px/1.5 var(--sans);color:var(--muted)}
 .opt .foot{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .opt .foot .btn{min-height:42px;padding:9px 16px;font-size:15px}
 .opt .foot b{font-size:15px;white-space:nowrap}
 .opt .foot b{font-weight:500}
 @media(max-width:760px){.opts{grid-template-columns:1fr;gap:0}.opt{padding:0 0 24px}.opt+.opt{padding:24px 0 0;border-left:0;border-top:1px solid var(--line)}}
-.hire{margin-top:22px;font-size:16px}
+.hire{margin-top:22px;font-size:17px}
 .story{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:center}
 .story .txt>*+*{margin-top:16px}
 @media(max-width:760px){.story{grid-template-columns:1fr;gap:26px}}
@@ -39,7 +47,7 @@
 .essay .neg.sheet{aspect-ratio:auto;position:relative;padding:clamp(10px,1.4vw,16px) clamp(10px,1.4vw,16px) 0}
 .essay .neg.sheet img{aspect-ratio:1/1;height:auto}
 .margin{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline;padding:12px 2px 14px}
-.margin .n{font:400 15px/1 var(--mono);color:var(--muted)}
+.margin .n{font:400 15px/1 var(--sans);color:var(--muted)}
 .margin .t{font:400 17px/1.3 var(--serif);color:var(--ink)}
 .margin .note{grid-column:2;font:400 15px/1.5 var(--mono);color:var(--muted);margin-top:4px}
 .c-short{display:none}
@@ -49,7 +57,7 @@
 .pv[hidden]{display:none}
 .pv:focus{outline:none}
 .pv-top{height:54px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 20px;border-bottom:1px solid var(--line)}
-.pv-count{font:400 15px/1 var(--mono);color:var(--muted)}
+.pv-count{font:400 15px/1 var(--sans);color:var(--muted)}
 .pv-close{width:48px;height:48px;border:0;background:none;color:var(--ink);font-size:28px;line-height:1;cursor:pointer}
 .pv-track{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .pv-track::-webkit-scrollbar{display:none}
@@ -92,8 +100,8 @@ html.pv-open,html.pv-open body{overflow:hidden}
 </head>
 <body>
 
-<div class="testbar"><b>Test version</b> of the new design · placeholder photos · not the live site</div>
-<div class="offer">Opening offer: 25% off the first 10 bookings <span>· then 15% off until the end of June</span></div>
+<div class="testbar"><b>Test version</b> of the new design, with placeholder photos. Not the live site.</div>
+<div class="offer">Opening offer: 25% off the first 10 bookings<span>, then 15% off until the end of June</span></div>
 
 <header>
  <div class="wrap hd">
