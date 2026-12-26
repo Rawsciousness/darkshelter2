@@ -42,13 +42,18 @@ p{margin:0}
 .label{font:600 12.5px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .note{font:400 15px/1.5 var(--mono);color:var(--muted)}
 .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--char);max-width:40ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:500 15px/1.3 var(--sans);text-decoration:none;border-radius:2px;transition:background .2s,color .2s}
-.btn:hover{background:transparent;color:var(--ink)}
-.btn.line{background:transparent;color:var(--ink)}
-.btn.line:hover{background:var(--ink);color:var(--paper)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border:1px solid var(--red);background:var(--red);color:var(--paper);font:500 15px/1.3 var(--sans);text-decoration:none;border-radius:2px;transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--red)}
+.btn.line{background:transparent;color:var(--red)}
+.btn.line:hover{background:var(--red);color:var(--paper)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .more{font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
 .more:hover{color:var(--red)}
+/* The pressable colour (26 Dec 2026, option 1): every underlined link and every button is oxblood by day
+   and safelight red at night. Underlines stay, so colour is never the only sign. Not used for the menu words,
+   the footer (a dark band), the photo cards, or anything you can't press. */
+main a.more:not(.btn),main p a:not(.btn),main label a,main .ways a,main .links a,main .labs .map,main .text-link,main button.close{color:var(--red)}
+main a.more:not(.btn):hover,main p a:not(.btn):hover,main label a:hover,main .ways a:hover,main .links a:hover,main .labs .map:hover,main .text-link:hover,main button.close:hover{color:var(--ink)}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -79,7 +84,7 @@ nav.main a.btn{padding:10px 18px;min-height:42px;font-size:15px}
   :root[data-theme=dark] nav.main{background:#150c0b}
   nav.main.open{display:flex}
   nav.main a{font-size:21px;font-weight:500;padding:16px 0;border-bottom:1px solid var(--line)}
-  nav.main a.btn{margin-top:20px;font-size:16px;border-bottom:1px solid var(--ink)}
+  nav.main a.btn{margin-top:20px;font-size:16px;border-bottom:1px solid var(--red)}
   .menu-btn{display:inline-flex;font-size:15px;padding:0 4px}
   .tools{margin-left:auto}
   html.menu-open{overflow:hidden}
